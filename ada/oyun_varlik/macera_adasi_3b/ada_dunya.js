@@ -975,6 +975,103 @@ export function kur(scene, opt) {
 
   const CANLI = {};
   
+  // ---- Siyah ejderhalar (havada, 5 tane) ve limanda yüzen orkalar (kullanıcı isteği 12-13) ----
+  // Hareket yalnız saniye t'ye bağlı (herkes aynı yerde görür). Ejderhalar dost bakışlı, ateş püskürtmez.
+  function ejderha(olcek) {
+    const g = new THREE.Group();
+    const M = (c, e) => new THREE.MeshLambertMaterial({ color: c, emissive: e || '#000000', emissiveIntensity: e ? 0.7 : 0, flatShading: true, side: THREE.DoubleSide });
+    const SIYAH = M('#14151b'), KOYU = M('#23242d'), ZAR = M('#2e2f3b'), GOZ = M('#ffb62e', '#ffb62e'), BOYNUZ = M('#d8cfbd');
+    const P = (geo, m, x, y, z, ust) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); (ust || g).add(o); return o; };
+    P(new THREE.SphereGeometry(0.9, 10, 8), SIYAH, 0, 0, 0).scale.set(0.85, 0.8, 1.9);
+    P(new THREE.SphereGeometry(0.7, 8, 6), ZAR, 0, -0.38, 0.1).scale.set(0.8, 0.5, 1.7);
+    for (let i = 0; i < 5; i++) P(new THREE.ConeGeometry(0.12, 0.34, 4), KOYU, 0, 0.74 - i * 0.04, 1.1 - i * 0.55);
+    const boyun = new THREE.Group(); boyun.position.set(0, 0.2, 1.5); boyun.rotation.x = -0.4; g.add(boyun);
+    P(new THREE.CylinderGeometry(0.27, 0.42, 1.2, 7).rotateX(Math.PI / 2).translate(0, 0, 0.5), SIYAH, 0, 0, 0, boyun);
+    const bas = new THREE.Group(); bas.position.set(0, 0.04, 1.15); bas.rotation.x = 0.4; boyun.add(bas);
+    P(new THREE.SphereGeometry(0.4, 9, 7), SIYAH, 0, 0, 0.1, bas).scale.set(0.95, 0.8, 1.25);
+    P(new THREE.SphereGeometry(0.22, 7, 6), ZAR, 0, -0.1, 0.62, bas).scale.set(1, 0.7, 1.3);
+    for (const s of [-1, 1]) {
+      P(new THREE.SphereGeometry(0.075, 6, 5), GOZ, s * 0.25, 0.1, 0.32, bas);
+      const bz = P(new THREE.ConeGeometry(0.09, 0.55, 5), BOYNUZ, s * 0.2, 0.38, -0.1, bas); bz.rotation.x = -0.85; bz.rotation.z = -s * 0.25;
+    }
+    const kuyruk = []; let ust = g, z0 = -1.7, r0 = 0.5;
+    for (let i = 0; i < 7; i++) {
+      const sg = new THREE.Group(); sg.position.set(0, i ? 0 : -0.05, z0); ust.add(sg);
+      const L = 0.85, r1 = Math.max(0.05, r0 * 0.72);
+      P(new THREE.CylinderGeometry(r1, r0, L, 6).rotateX(-Math.PI / 2).translate(0, 0, -L / 2), SIYAH, 0, 0, 0, sg);
+      if (i === 6) P(new THREE.ConeGeometry(0.34, 0.8, 4), KOYU, 0, 0, -L - 0.3, sg).rotation.x = -Math.PI / 2;
+      kuyruk.push(sg); ust = sg; z0 = -L; r0 = r1;
+    }
+    const kanatlar = [];
+    for (const s of [-1, 1]) {
+      const omuz = new THREE.Group(); omuz.position.set(s * 0.5, 0.45, 0.3); omuz.scale.x = s; g.add(omuz);
+      P(new THREE.CylinderGeometry(0.09, 0.11, 3.0, 5).rotateZ(-Math.PI / 2).translate(1.5, 0.05, 0), SIYAH, 0, 0, 0, omuz);
+      const ic = new THREE.BufferGeometry();
+      ic.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.6, 0, 0, -1.2, 3.0, 0.2, 0.1, 2.3, 0.1, -1.5], 3)); ic.setIndex([0, 2, 1, 1, 2, 3]); ic.computeVertexNormals();
+      P(ic, ZAR, 0, 0, 0, omuz);
+      const dirsek = new THREE.Group(); dirsek.position.set(3.0, 0.2, 0.1); omuz.add(dirsek);
+      P(new THREE.CylinderGeometry(0.06, 0.09, 3.6, 5).rotateZ(-Math.PI / 2).translate(1.8, -0.1, -0.2), SIYAH, 0, 0, 0, dirsek);
+      const dis = new THREE.BufferGeometry();
+      dis.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, -1.3, 3.7, -0.35, -0.5, 2.4, -0.2, -1.6, 1.2, -0.1, -1.4], 3)); dis.setIndex([0, 2, 1, 1, 2, 4, 2, 3, 4]); dis.computeVertexNormals();
+      P(dis, ZAR, 0, 0, 0, dirsek);
+      kanatlar.push({ omuz, dirsek });
+    }
+    g.scale.setScalar(olcek); g.userData = { kuyruk, kanatlar, boyun, bas };
+    return g;
+  }
+  {
+    const EJD = [[0, -20, 190, 70, 1.9], [-600, 330, 110, 48, 1.5], [600, -300, 230, 80, 2.0], [250, 400, 140, 56, 1.6], [-760, 440, 85, 38, 1.4]];
+    EJD.forEach(([cx, cz, rr, hh, ol], i) => {
+      const d = ejderha(ol); sahne.add(d); /* uzak-gizleme listesine EKLENMEZ: konumu animasyonla değişir */ const f = i * 1.7 + R() * 2, hz = (0.05 + R() * 0.03) * (i % 2 ? -1 : 1), U = d.userData;
+      ANIM.push({ x: cx, z: cz, r: 2600, sv: 0, f: (dt, t) => {
+        const a = t * hz + f, x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr, w = t * 2.0 + f;
+        d.position.set(x, Math.max(zem(x, z) + 28, hh) + Math.sin(t * 0.5 + f) * 3 + Math.sin(w) * 0.35 * ol, z);
+        d.rotation.y = hz > 0 ? -a : Math.PI - a; d.rotation.z = (hz > 0 ? 1 : -1) * 0.22; d.rotation.x = -Math.cos(w) * 0.05;
+        for (const k of U.kanatlar) { k.omuz.rotation.z = Math.sin(w) * 0.55; k.dirsek.rotation.z = Math.sin(w - 0.9) * 0.5; }
+        U.kuyruk.forEach((sg, j) => { sg.rotation.y = Math.sin(t * 2.2 - j * 0.7 + f) * 0.22; sg.rotation.x = Math.sin(t * 1.4 - j * 0.5 + f) * 0.08; });
+        U.boyun.rotation.x = -0.4 + Math.sin(w - 0.5) * 0.06;
+      } });
+    });
+  }
+
+  function orka(olcek) {
+    const g = new THREE.Group();
+    const M = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    const SIYAH = M('#12161d'), BEYAZ = M('#f4f6f8'), GRI = M('#8c97a3');
+    const P = (geo, m, x, y, z, ust) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); (ust || g).add(o); return o; };
+    P(new THREE.SphereGeometry(1, 12, 9), SIYAH, 0, 0, 0).scale.set(0.75, 0.7, 2.6);
+    P(new THREE.SphereGeometry(1, 10, 7), BEYAZ, 0, -0.34, 0.15).scale.set(0.62, 0.45, 2.15);
+    P(new THREE.SphereGeometry(0.2, 8, 6), GRI, 0, 0.62, -0.3).scale.set(1.6, 0.4, 1.8);
+    for (const s of [-1, 1]) {
+      P(new THREE.SphereGeometry(0.2, 8, 6), BEYAZ, s * 0.6, 0.18, 1.35).scale.set(0.5, 0.55, 1.5);
+      P(new THREE.SphereGeometry(0.045, 6, 5), SIYAH, s * 0.67, 0.18, 1.55);
+      const y = P(new THREE.ConeGeometry(0.24, 1.0, 4), SIYAH, s * 0.62, -0.38, 0.9); y.scale.set(1, 1, 0.3); y.rotation.z = s * 1.15; y.rotation.x = 0.4;
+    }
+    const sirt = P(new THREE.ConeGeometry(0.3, 1.35, 5), SIYAH, 0, 1.0, 0.15); sirt.rotation.x = -0.28;
+    const kuyruk = new THREE.Group(); kuyruk.position.set(0, 0, -2.3); g.add(kuyruk);
+    P(new THREE.CylinderGeometry(0.1, 0.4, 1.2, 7).rotateX(-Math.PI / 2).translate(0, 0, -0.6), SIYAH, 0, 0, 0, kuyruk);
+    for (const s of [-1, 1]) { const f = P(new THREE.BoxGeometry(0.95, 0.07, 0.5), SIYAH, s * 0.5, 0, -1.25, kuyruk); f.rotation.y = s * 0.4; }
+    g.scale.setScalar(olcek); g.userData = { kuyruk };
+    return g;
+  }
+  {
+    // Liman koyunun derin suyu (iskeleler/tekneler kuzeyde, z<490): iki sürü
+    const SURULER = [[-775, 545, 48, 3, 1.15], [-700, 565, 62, 3, 1.0], [-800, 580, 30, 2, 0.8]];
+    SURULER.forEach(([cx, cz, rr, n, ol], si) => {
+      for (let i = 0; i < n; i++) {
+        const o = orka(ol * (i === n - 1 && n > 2 ? 0.6 : 1)); sahne.add(o); const U = o.userData;
+        const f = si * 2.1 + i * (6.28 / n) + R() * 0.4, hz = (0.075 + R() * 0.02) * (si % 2 ? -1 : 1), r1 = rr * (0.85 + i * 0.12), per = 15 + R() * 6, ofs = R() * per;
+        ANIM.push({ x: cx, z: cz, r: 500, sv: 0, f: (dt, t) => {
+          const a = t * hz + f, x = cx + Math.cos(a) * r1, z = cz + Math.sin(a) * r1, p = t * 0.85 + f * 2;
+          const k = (((t + ofs) % per) / 2.2), ziplama = k < 1 ? Math.sin(k * Math.PI) : 0;
+          o.position.set(x, -0.35 + Math.sin(p) * 0.6 + ziplama * 3.0 * ol, z);
+          o.rotation.y = hz > 0 ? -a : Math.PI - a; o.rotation.x = -Math.cos(p) * 0.3 - (ziplama ? Math.cos(k * Math.PI) * 0.7 : 0);
+          U.kuyruk.rotation.x = Math.sin(t * 3.4 + f) * 0.3;
+        } });
+      }
+    });
+  }
+
   function kus(renk, olcek) {
     const g = new THREE.Group(); const km = new THREE.MeshLambertMaterial({ color: renk, side: THREE.DoubleSide });
     const kan = new THREE.BufferGeometry(); kan.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0.6, 0.06, -0.14, 0.6, 0.06, 0.14], 3)); kan.computeVertexNormals();

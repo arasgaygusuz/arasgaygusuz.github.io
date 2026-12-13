@@ -19,7 +19,12 @@ window.MaceraAdasiVeri = {
     { ad: 'Rota', dal: 2, gomlek: '#21b89c', pantolon: '#1f4a45', sac: '#5a3a22', ten: '#e9b890', sapka: 'gezgin', sacStil: 'kisa' },
     { ad: 'Kervan', dal: 2, gomlek: '#4fd1b5', pantolon: '#245550', sac: '#120d0b', ten: '#d7a274', sapka: 'yok', sacStil: 'orgu' },
     { ad: 'Fırça', dal: 3, gomlek: '#ff6f91', pantolon: '#5a2440', sac: '#e2b04a', ten: '#f6d5bb', sapka: 'bere', sacStil: 'kisa' },
-    { ad: 'Çevik', dal: 3, gomlek: '#ff9a5a', pantolon: '#5c3320', sac: '#2b1a12', ten: '#b97d55', sapka: 'bant', sacStil: 'daginik' }
+    { ad: 'Çevik', dal: 3, gomlek: '#ff9a5a', pantolon: '#5c3320', sac: '#2b1a12', ten: '#b97d55', sapka: 'bant', sacStil: 'daginik' },
+    /* Ayrıntılı iki karakter (kullanıcı isteği 12-13): görünüş tarif edilerek stilize edildi; fotoğraf/doku kullanılmaz. */
+    { ad: 'Siyah', dal: 2, ozel: true, gomlek: '#6e7752', pantolon: '#636b4a', sac: '#33201a', ten: '#f2d3b8', sapka: 'yok', sacStil: 'yana', ayakkabi: '#3b3f34', taban: '#ece6d6', canta: '',
+      boy: 1.08, kapuson: true, kanguruCep: true, bagcik: '#e8dfc8', gozluk: true, gozlukRenk: '#d9b24f', kabarik: true, tutam: true, bol: true, yanSerit: '#d6c8a6', corap: '#cdb892', lastik: '#58603f', kulaklikBoyun: true },
+    { ad: 'Sarı', dal: 3, ozel: true, gomlek: '#16171b', pantolon: '#0f1013', sac: '#e3cd8e', ten: '#f6dcc6', sapka: 'yok', sacStil: 'yana', ayakkabi: '#0c0c0f', taban: '#d9d9de', canta: '',
+      boy: 0.9, kapuson: true, bagcik: '#e8dfc8', kulaklikBoyun: true, toka: '#08080a', lastik: '#08080a', acikAlin: true, kulakAcik: true, corap: '#0c0c0f' }
   ],
 
   basariIsareti: ['flama', 'rozet', 'fener'],

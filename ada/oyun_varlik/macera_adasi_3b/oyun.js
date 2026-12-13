@@ -570,13 +570,19 @@ function kusSurusu() { for (let i = 0; i < 30; i++) parcEkle(P.x + (Math.random(
 
 function karakterOnizle(cv, i) {
   const g = cv.getContext('2d'), K = KAR[i], w = cv.width, h = cv.height;
-  g.clearRect(0, 0, w, h); const s = Math.min(w, h) / 64; g.save(); g.translate(w / 2, h * 0.95); g.scale(s, s);
+  g.clearRect(0, 0, w, h); const s = Math.min(w, h) / 64; g.save(); g.translate(w / 2, h * 0.95); g.scale(s * (K.boy || 1), s * (K.boy || 1));
   g.fillStyle = K.pantolon; g.fillRect(-7, -22, 6, 20); g.fillRect(1, -22, 6, 20);
   g.fillStyle = '#ffffff'; g.fillRect(-8, -3, 7, 3); g.fillRect(1, -3, 7, 3);
   g.fillStyle = K.gomlek; g.beginPath(); g.moveTo(-10, -22); g.lineTo(10, -22); g.lineTo(8, -40); g.lineTo(-8, -40); g.closePath(); g.fill();
   g.fillStyle = K.ten; g.beginPath(); g.arc(0, -50, 11, 0, 6.28); g.fill();
   g.fillStyle = K.sac; g.beginPath(); g.arc(0, -52, 11.5, Math.PI, 0); g.fill();
   g.fillStyle = '#16243a'; g.beginPath(); g.arc(-4, -49, 1.6, 0, 6.28); g.arc(4, -49, 1.6, 0, 6.28); g.fill();
+  if (K.kapuson) { g.fillStyle = K.gomlek; g.beginPath(); g.ellipse(0, -41, 12, 4, 0, 0, 6.28); g.fill(); }
+  if (K.kanguruCep) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(-6, -30, 12, 6); }
+  if (K.bagcik) { g.strokeStyle = K.bagcik; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-2, -39); g.lineTo(-2, -32); g.moveTo(2, -39); g.lineTo(2, -32); g.stroke(); }
+  if (K.kulaklikBoyun) { g.strokeStyle = '#16161c'; g.lineWidth = 2; g.beginPath(); g.arc(0, -41, 9, 0.15, Math.PI - 0.15); g.stroke(); g.fillStyle = '#101014'; g.beginPath(); g.arc(-8, -37, 3.4, 0, 6.28); g.arc(8, -37, 3.4, 0, 6.28); g.fill(); }
+  if (K.gozluk) { g.strokeStyle = K.gozlukRenk || '#b4b9c0'; g.lineWidth = 0.9; g.beginPath(); g.arc(-4, -49, 3.4, 0, 6.28); g.moveTo(7.4, -49); g.arc(4, -49, 3.4, 0, 6.28); g.moveTo(-0.6, -49); g.lineTo(0.6, -49); g.stroke(); }
+  if (K.toka) { g.fillStyle = K.toka; g.fillRect(-11.5, -55, 2, 4); }
   g.restore();
 }
 
@@ -1181,7 +1187,7 @@ function uzakTik(dt, t) {
     if (!u.el) { u.el = document.createElement('div'); u.el.className = 'ma3b-ad'; u.el.dataset.u = u.id; ETK.appendChild(u.el); }
     const metin = etiket(u.k, u.il, u.ilce); if (u.el.textContent !== metin) u.el.textContent = metin;
     u.el.style.setProperty('--r', DAL[u.a] ? DAL[u.a].renk : '#fff');
-    const e = uzak < 160 ? ekranda(ustNokta(q, ETIKET_YUK)) : null;
+    const e = uzak < 160 ? ekranda(ustNokta(q, ETIKET_YUK * ((u.kar && u.kar.boy) || 1))) : null;
     if (e && e.ic && !koltuk && !BBM.etiketGizle(q.x, q.z)) { u.el.style.display = ''; u.el.style.transform = 'translate(' + Math.round(e.x) + 'px,' + Math.round(e.y) + 'px) translate(-50%,-100%)'; } else u.el.style.display = 'none';
   }
 }
@@ -1655,7 +1661,7 @@ function cokTik(dt, t) {
     a.x += (o.x - a.x) * k; a.y += (o.y - a.y) * k; a.z += (o.z - a.z) * k; a.r += aciFark(a.r, o.r) * k;
     a.av.grup.position.set(a.x, a.y, a.z); a.av.grup.rotation.y = a.r;
     a.av.anim(dt, Math.min(1.5, (o.h || 0) / 5), true, t, false);
-    const e = ekranda(ustNokta({ x: a.x, y: a.y, z: a.z }, ETIKET_YUK)); a.et.hidden = !e;
+    const e = ekranda(ustNokta({ x: a.x, y: a.y, z: a.z }, ETIKET_YUK * (a.av.boy || 1))); a.et.hidden = !e;
     if (e) a.et.style.transform = 'translate(' + Math.round(e.x) + 'px,' + Math.round(e.y) + 'px) translate(-50%,-100%)';
   });
 }
@@ -1679,7 +1685,7 @@ function benTik(dt, t) {
   
   ANAHTAR_ISIK.intensity = KALITE.seviye === 0 ? 0 : (yerde ? 1.6 : 0.7) * (0.9 + 0.1 * Math.sin(t * 3));
   if (S.ekran === 'oyun' && S.t - (S.girisT || 0) < 5) {
-    const e = ekranda(ustNokta(P, ETIKET_YUK)); BEN_ETIKET.hidden = !e;
+    const e = ekranda(ustNokta(P, ETIKET_YUK * ((BEN && BEN.boy) || 1))); BEN_ETIKET.hidden = !e;
     if (e) { BEN_ETIKET.textContent = etiket(S.k, S.il, S.ilce); BEN_ETIKET.style.transform = 'translate(' + Math.round(e.x) + 'px,' + Math.round(e.y) + 'px) translate(-50%,-100%)'; }
   } else BEN_ETIKET.hidden = true;
 }
@@ -1861,7 +1867,7 @@ window.__ada3b = {
   isinDurum: () => ({ sutun: HEDEF_SUTUN.visible, halka: HEDEF_HALKA.visible, konum: HEDEF_SUTUN.position.toArray().map(v => +v.toFixed(1)) }),
   kapiDonus: id => +DUNYA.kapi[id].m.rotation.y.toFixed(2), anahtarIsik: () => +ANAHTAR_ISIK.intensity.toFixed(2),
   noktaYer, fps: () => fpsOlc.deger, kalite: () => ({ seviye: SEVIYE[KALITE.seviye].ad, secim: KALITE.secim, dusurme: KALITE.dusurme }), kaliteUygula,
-  scene, THREE, yukseklik, yolUzak, sokakNokta, SOKAK_BOY, zeminTaban: (x, z) => zeminBul(x, z, yukseklik(x, z) + 0.1)[0], yollar: () => YOLLAR, 
+  scene, camera, THREE, yukseklik, yolUzak, sokakNokta, SOKAK_BOY, zeminTaban: (x, z) => zeminBul(x, z, yukseklik(x, z) + 0.1)[0], yollar: () => YOLLAR, 
   bayrakEkran: bayrakEkranKutusu,
   
   cizimMs(n = 20) {

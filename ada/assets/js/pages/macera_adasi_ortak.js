@@ -576,7 +576,7 @@ function girisAc() {
   let secili = k0.k != null ? k0.k : -1, alinmis = new Set(), oda = '', bakZ = 0, benEtiket = '';
   const hataGoster = h => { hata.textContent = h; hata.hidden = !h; if (h) Ses.cal('yanlis'); };
   function kartlar() {
-    kl.innerHTML = KAR.map((k, i) => '<button type="button" role="radio" aria-checked="' + (i === secili) + '" class="ma-kar' + (i === secili ? ' secili' : '') + (alinmis.has(i) ? ' alinmis' : '') + '" data-k="' + i + '" style="--r:' + DAL[k.dal].renk + '"' + (alinmis.has(i) ? ' disabled' : '') + '>' +
+    kl.innerHTML = KAR.map((k, i) => '<button type="button" role="radio" aria-checked="' + (i === secili) + '" class="ma-kar' + (k.ozel ? ' ozel' : '') + (i === secili ? ' secili' : '') + (alinmis.has(i) ? ' alinmis' : '') + '" data-k="' + i + '" style="--r:' + DAL[k.dal].renk + '"' + (alinmis.has(i) ? ' disabled' : '') + '>' +
       '<canvas width="120" height="132"></canvas><b>' + esc(k.ad) + '</b><span class="ma-kar-dal">' + IKON.alet[k.dal] + esc(DAL[k.dal].kisa) + '</span>' + (alinmis.has(i) ? '<em>Ekipte</em>' : '') + '</button>').join('');
     kl.querySelectorAll('canvas').forEach((cv, i) => OC.karakterOnizle(cv, i));
   }
