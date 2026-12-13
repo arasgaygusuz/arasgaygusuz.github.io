@@ -1,16 +1,4 @@
-// Firebase Configuration
-// Created by: ArsanaGames
-
-const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyCmq9chB7o-n3k32OkR9TVga56_QV8vm1A",
-    authDomain: "futbol-bilgi-arena.firebaseapp.com",
-    databaseURL: "https://futbol-bilgi-arena-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "futbol-bilgi-arena",
-    storageBucket: "futbol-bilgi-arena.firebasestorage.app",
-    messagingSenderId: "606664987575",
-    appId: "1:606664987575:web:656c192b71b912a9a4ce32",
-    measurementId: "G-PNBD9J1RN3"
-};
+// Çevrimiçi katman ayarları js/firebase.js içinde (Supabase)
 
 // Game Configuration
 const GAME_CONFIG = {
@@ -126,7 +114,6 @@ const FALLBACK_QUESTIONS = [
 const URL_PARAMS = new URLSearchParams(window.location.search);
 
 // Export configurations
-window.FIREBASE_CONFIG = FIREBASE_CONFIG;
 window.GAME_CONFIG = GAME_CONFIG;
 window.FALLBACK_QUESTIONS = FALLBACK_QUESTIONS;
 window.URL_PARAMS = URL_PARAMS;
