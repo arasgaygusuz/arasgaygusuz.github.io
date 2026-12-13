@@ -21,18 +21,19 @@
 
 <div id="uygulama" class="uygulama" hidden>
   <aside id="yan" class="yan">
-    <button id="yeniSohbet" class="ana">+ Yeni sohbet</button>
+    <button id="yeniSohbet" class="ana">+ New chat</button>
     <ul id="sohbetler" class="sohbetler"></ul>
     <div class="hafizaKutu">
-      <button id="ozetle">Özetle</button>
-      <p class="soluk">Yapay zekânın hafızası küçüktür. Dolunca eski konuşmayı kısa bir nota çeviririm; buna özetlemek denir.</p>
+      <button id="ozetle">Summarize</button>
+      <p class="soluk">Yapay zekânın hafızası küçüktür. Dolunca eski konuşmayı kısa bir nota çeviririm; buna İngilizcesiyle <b>summarize</b> denir.</p>
     </div>
     <button id="cikis">Çıkış</button>
   </aside>
   <main class="ana-alan">
     <header class="ust">
       <button id="menu" aria-label="Sohbetler">☰</button>
-      <h1>YatayZeka</h1>
+      <h1 id="sohbetAd" title="Sohbetin adı">YatayZeka</h1>
+      <button id="adDegis" type="button" title="Sohbetin adını değiştir" aria-label="Sohbetin adını değiştir" hidden>✏️</button>
       <span id="rozet" class="rozet"></span>
     </header>
     <div id="akis" class="akis" aria-live="polite"></div>
@@ -41,8 +42,8 @@
       <div id="ekler" class="ekler"></div>
       <div class="satir">
         <label class="ekDugme" title="Dosya ekle">📎<input id="dosya" type="file" multiple hidden accept=".txt,.md,.html,.htm,.css,.js,.json,.csv,.png,.jpg,.jpeg,.webp,.gif"></label>
-        <textarea id="metin" rows="1" maxlength="2000" placeholder="Bir şey yaz…" aria-label="Mesaj"></textarea>
-        <button id="gonder" type="submit" class="ana">Gönder</button>
+        <textarea id="metin" rows="1" maxlength="2000" placeholder="Write your prompt… (yapay zekâya yazdığın mesaja prompt denir)" aria-label="Mesaj"></textarea>
+        <button id="gonder" type="submit" class="ana">Send</button>
       </div>
     </form>
   </main>

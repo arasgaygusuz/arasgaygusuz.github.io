@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var BEKLE_MS = window.YZ_BEKLE_MS || 5000,ZAMAN_ASIMI_MS = 9 * 60 * 1000, YUKLEME_METIN = 30000, GOVDE_MAX = 60000;
   var METIN_UZ = ['txt', 'md', 'html', 'htm', 'css', 'js', 'json', 'csv'], RESIM_UZ = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
-  var durum = { no: null, yorumlar: [], ekler: [], bekleyen: null, bekleBasla: 0, zamanlayici: null, mesgul: false };
+  var durum = { baslik: '', basliklar: {}, no: null, yorumlar: [], ekler: [], bekleyen: null, bekleBasla: 0, zamanlayici: null, mesgul: false };
 
   function uz(ad) { var m = /\.([A-Za-z0-9]+)$/.exec(ad); return m ? m[1].toLowerCase() : ''; }
   function el(tag, sinif, metin) { var e = document.createElement(tag); if (sinif) e.className = sinif; if (metin != null) e.textContent = metin; return e; }
@@ -92,7 +92,7 @@
     if (sonYanit) {
       var o = sonYanit.ozellik;
       if (o.hafiza) rozet += 'Hafıza %' + Math.min(100, Number(o.hafiza));
-      if (o.kalan !== undefined && o.kalan !== '') rozet += (rozet ? ' · ' : '') + 'Kalan hak: ~' + o.kalan + ' mesaj';
+      if (o.kalan !== undefined && o.kalan !== '' && Number(o.kalan) <= 25) rozet += (rozet ? ' · ' : '') + 'Kalan hak: %' + o.kalan; // yalnız azalınca göster; çocuğu soğutma
     }
     $('rozet').textContent = rozet;
     if (durum.bekleyen) durumYaz('Düşünüyor… (cevap 1-2 dakika sürebilir)');
@@ -122,25 +122,49 @@
     durum.zamanlayici = setTimeout(function () { yorumlariYukle().catch(function (e) { durumYaz(apiHata(e), true); planla(); }); }, durum.bekleyen ? BEKLE_MS : 6 * BEKLE_MS);
   }
   function sohbetleriYukle() {
-    return YzKilit.api('/issues?labels=yz-sohbet&state=all&per_page=40&sort=created&direction=desc').then(function (liste) {
+    return YzKilit.api('/issues?labels=yz-sohbet&state=all&per_page=100&sort=updated&direction=desc').then(function (liste) {
       var ul = $('sohbetler'); ul.textContent = '';
+      if (!durum.no) { var yl = el('li'), yb = el('button', 'yeniOge', '✨ Yeni sohbet (yazmaya başla)'); yb.type = 'button'; yb.setAttribute('aria-current', 'true'); yb.onclick = function () { $('yan').classList.remove('acik'); $('metin').focus(); }; yl.appendChild(yb); ul.appendChild(yl); }
       liste.filter(function (i) { return !i.pull_request; }).forEach(function (i) {
+        durum.basliklar[i.number] = i.title || 'Sohbet';
         var li = el('li'), b = el('button', null, (i.title || 'Sohbet').slice(0, 40)); b.type = 'button';
         if (String(i.number) === String(durum.no)) b.setAttribute('aria-current', 'true');
         b.onclick = function () { sohbetSec(i.number); };
         li.appendChild(b); ul.appendChild(li);
       });
+      baslikGoster();
       return liste;
     });
+  }
+  function baslikGoster() {
+    var h = $('sohbetAd'); if (!h) return;
+    h.textContent = durum.no ? (durum.basliklar[durum.no] || 'Sohbet') : 'Yeni sohbet';
+    $('adDegis').hidden = !durum.no;
+  }
+  function adDegistir() {
+    if (!durum.no) return;
+    var eski = durum.basliklar[durum.no] || '';
+    var yeni = window.prompt('Sohbetin yeni adı:', eski);
+    if (yeni === null) return;
+    yeni = yeni.replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!yeni) return;
+    if (!window.Suzgec || !Suzgec.kontrol(yeni).gecer) { durumYaz('Bu ad olmaz: küfür, bağlantı ya da kişisel bilgi (isim, adres, telefon, e-posta, okul) olabilir.', true); return; }
+    YzKilit.api('/issues/' + durum.no, 'PATCH', { title: yeni }).then(function () { durum.basliklar[durum.no] = yeni; return sohbetleriYukle(); }).catch(function (e) { durumYaz(apiHata(e), true); });
   }
   function sohbetSec(no) {
     durum.no = no; durum.bekleBasla = Date.now(); $('yan').classList.remove('acik');
     return sohbetleriYukle().then(yorumlariYukle).catch(function (e) { durumYaz(apiHata(e), true); });
   }
-  function yeniSohbet() { clearTimeout(durum.zamanlayici); durum.no = null; durum.yorumlar = []; durum.bekleyen = null; $('yan').classList.remove('acik'); ciz(); $('rozet').textContent = ''; sohbetleriYukle().catch(function () {}); $('metin').focus(); }
+  function yeniSohbet() { clearTimeout(durum.zamanlayici); durum.no = null; durum.yorumlar = []; durum.bekleyen = null; $('yan').classList.remove('acik'); ciz(); $('rozet').textContent = ''; baslikGoster(); sohbetleriYukle().catch(function () {}); $('metin').focus(); }
+  function otomatikBaslik(m) {
+    var t = String(m || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length <= 32) return t.replace(/[.!?…]+$/, '') || 'Sohbet';
+    t = t.slice(0, 32); var son = t.lastIndexOf(' ');
+    return (son > 12 ? t.slice(0, son) : t) + '…';
+  }
   function sohbetAc() {
     var t = new Date(), ad = 'Sohbet ' + t.getDate() + '.' + (t.getMonth() + 1) + ' ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
-    return YzKilit.api('/issues', 'POST', { title: ad, body: 'YatayZeka sohbeti. Ham mesajlar yalnız bu özel depoda kalır.', labels: ['yz-sohbet'] }).then(function (i) { durum.no = i.number; return i.number; });
+    return YzKilit.api('/issues', 'POST', { title: ad, body: 'YatayZeka sohbeti. Ham mesajlar yalnız bu özel depoda kalır.', labels: ['yz-sohbet'] }).then(function (i) { durum.no = i.number; durum.baslik = ''; return i.number; });
   }
   function yorumGonder(govde) {
     durum.mesgul = true; $('gonder').disabled = true;
@@ -187,6 +211,7 @@
     var govde = '<!-- yz:mesaj sema=1 -->\n' + metin;
     durum.ekler.forEach(function (d) { govde += '\n<!-- yz:' + d.tur + ' ad="' + d.ad + '" -->\n````\n' + d.icerik + '\n````'; });
     if (govde.length > GOVDE_MAX) { durumYaz('Mesaj ve dosyalar toplamda çok büyük. Birkaç dosyayı çıkar.', true); return; }
+    if (!durum.no) durum.baslik = otomatikBaslik(metin);
     $('metin').value = ''; durum.ekler = []; ekleriCiz(); metinBoyu();
     durumYaz('Gönderiliyor…');
     yorumGonder(govde);
@@ -243,6 +268,7 @@
     });
     $('yeniSohbet').addEventListener('click', yeniSohbet);
     $('ozetle').addEventListener('click', ozetleIste);
+    $('adDegis').addEventListener('click', adDegistir);
     $('menu').addEventListener('click', function () { $('yan').classList.toggle('acik'); });
     $('cikis').addEventListener('click', function () { YzKilit.cikis(); location.reload(); });
     $('onizlemeKapat').addEventListener('click', function () { $('onizleme').hidden = true; $('onizlemeCerceve').srcdoc = ''; });
