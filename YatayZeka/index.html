@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YatayZeka</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/yz.css">
+</head>
+<body>
+<section id="kapi" class="kapi" hidden>
+  <h1>YatayZeka</h1>
+  <p id="kapiMesaj" class="soluk">Şifreyi yaz; bu tarayıcı hatırlar.</p>
+  <form id="kapiForm" autocomplete="off">
+    <input id="sifre" type="password" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre">
+    <button id="gir" type="submit" class="ana">Gir</button>
+  </form>
+  <h2>Yayınlanan üretimler</h2>
+  <ul id="galeri" class="galeri"><li class="soluk">Henüz yok.</li></ul>
+</section>
+
+<div id="uygulama" class="uygulama" hidden>
+  <aside id="yan" class="yan">
+    <button id="yeniSohbet" class="ana">+ Yeni sohbet</button>
+    <ul id="sohbetler" class="sohbetler"></ul>
+    <div class="hafizaKutu">
+      <button id="ozetle">Özetle</button>
+      <p class="soluk">Yapay zekânın hafızası küçüktür. Dolunca eski konuşmayı kısa bir nota çeviririm; buna özetlemek denir.</p>
+    </div>
+    <button id="cikis">Çıkış</button>
+  </aside>
+  <main class="ana-alan">
+    <header class="ust">
+      <button id="menu" aria-label="Sohbetler">☰</button>
+      <h1>YatayZeka</h1>
+      <span id="rozet" class="rozet"></span>
+    </header>
+    <div id="akis" class="akis" aria-live="polite"></div>
+    <div id="durum" class="durum" role="status"></div>
+    <form id="gonderForm" class="gonder">
+      <div id="ekler" class="ekler"></div>
+      <div class="satir">
+        <label class="ekDugme" title="Dosya ekle">📎<input id="dosya" type="file" multiple hidden accept=".txt,.md,.html,.htm,.css,.js,.json,.csv,.png,.jpg,.jpeg,.webp,.gif"></label>
+        <textarea id="metin" rows="1" maxlength="2000" placeholder="Bir şey yaz…" aria-label="Mesaj"></textarea>
+        <button id="gonder" type="submit" class="ana">Gönder</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div id="onizleme" class="onizleme" hidden>
+  <div class="onizlemeUst"><strong id="onizlemeBaslik">Önizleme</strong><button id="onizlemeKapat">Kapat</button></div>
+  <iframe id="onizlemeCerceve" title="Önizleme" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+</div>
+
+<script src="js/kilit.js"></script>
+<script src="js/suzgec.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
