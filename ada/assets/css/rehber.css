@@ -115,15 +115,12 @@ svg .rh-vurgu{filter:drop-shadow(0 0 4px rgba(255,181,71,.6))}
 
 /* v2: sol altta sürüklenebilir yüzer pusula; abc = yazıyı aç/kapat; menü ve balon ekran içinde */
 .rh{left:12px;right:auto;flex-direction:row-reverse;align-items:flex-end;z-index:1300}
-.ma-dokunmatik .rh{bottom:calc(150px + var(--rh-alt,0px) + env(safe-area-inset-bottom))}
+html body .ma-dokunmatik .rh{top:auto;bottom:calc(150px + var(--rh-alt,0px) + env(safe-area-inset-bottom))}
 .rh.rh-sag{flex-direction:row}
 .rh .rh-kim{touch-action:none}
-.rh .rh-abc{pointer-events:auto;flex:none;align-self:flex-end;min-width:44px;height:44px;margin:0 0 6px;padding:0 6px;border-radius:22px;border:1.5px solid var(--rh-ana);background:var(--rh-zemin);color:var(--rh-ana-m);font:800 15px/1 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.rh .rh-abc.kapali{background:rgba(255,255,255,.55);color:#7d8a8f;border-color:#b9c3c6;text-decoration:line-through}
 .rh .rh-balon{margin-bottom:0;max-width:min(320px,calc(100vw - 150px));max-height:42vh;overflow:auto;border-radius:16px 16px 16px 4px}
 .rh.rh-sag .rh-balon{border-radius:16px 16px 4px 16px}
 .rh.rh-alt-yarim .rh-balon{align-self:flex-end}
 .rh-altyazisiz .rh-yazi,.rh-altyazisiz .rh-ad{display:none}
-.rh .rh-dug button[data-rh=dur]{min-height:44px;min-width:44px;font-weight:700}
 .rh .rh-menu{position:fixed;max-height:calc(100dvh - 16px);overflow:auto;z-index:1400}
 @media (max-width:600px){.rh{left:8px;right:auto}}

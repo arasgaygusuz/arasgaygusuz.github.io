@@ -1026,15 +1026,29 @@ export function kur(scene, opt) {
       else if (tur === 'geyik') { const y = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 1.4), mat('#b07a48')); y.position.y = 1.1; g.add(y); const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.6, 0.35), mat('#b07a48')); b.position.set(0, 1.6, 0.75); b.rotation.x = -0.4; g.add(b); for (const s of [-1, 1]) { const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.5, 4), mat('#7a5434')); bo.position.set(s * 0.12, 2.05, 0.8); bo.rotation.z = s * 0.4; g.add(bo); } for (const [a, c] of [[-0.18, -0.55], [0.18, -0.55], [-0.18, 0.55], [0.18, 0.55]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.85, 0.1), mat('#8a5a36')); l.position.set(a, 0.42, c); g.add(l); } }
       else if (tur === 'keci') { const y = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.45, 0.9), mat('#e8e0d0')); y.position.y = 0.65; g.add(y); const b = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.35, 0.35), mat('#e8e0d0')); b.position.set(0, 0.95, 0.5); g.add(b); for (const [a, c] of [[-0.15, -0.35], [0.15, -0.35], [-0.15, 0.35], [0.15, 0.35]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.08), mat('#6b5a4a')); l.position.set(a, 0.22, c); g.add(l); } }
       ekle(g);
-      const st = { x: cx + (R() - 0.5) * rr, z: cz + (R() - 0.5) * rr, hx: 0, hz: 0, bek: R() * 4, yaw: R() * 6, zipla: 0 };
+      const kara = (x, z) => zem(x, z) > SU_Y + 0.35 && !golde(x, z);
+      const nokta = () => { for (let k = 0; k < 24; k++) { const x = cx + (R() - 0.5) * rr, z = cz + (R() - 0.5) * rr; if (kara(x, z)) return [x, z]; } return [cx, cz]; };
+      const p0 = nokta();
+      const st = { x: p0[0], z: p0[1], hx: 0, hz: 0, bek: R() * 4, yaw: R() * 6, zipla: 0, kac: 0 };
       st.hx = st.x; st.hz = st.z;
       const hiz = tur === 'tavsan' ? 2.5 : tur === 'geyik' ? 1.6 : 0.8;
       ANIM.push({ x: cx, z: cz, r: 260, sv: 0, f: (dt, t) => {
         st.bek -= dt;
-        if (st.bek <= 0) { st.hx = cx + (R() - 0.5) * rr; st.hz = cz + (R() - 0.5) * rr; st.bek = 3 + R() * 6; }
+        if (st.bek <= 0) { const q = nokta(); st.hx = q[0]; st.hz = q[1]; st.bek = 3 + R() * 6; }
+        /* Oyuncu yaklaşınca tavşan ve geyik kaçar (kısa süre hızlı koşar, kıyıya/suya girmez) */
+        const ben = DUNYA.ben;
+        if (ben && (tur === 'tavsan' || tur === 'geyik')) {
+          const bx = st.x - ben.x, bz = st.z - ben.z, bd = Math.hypot(bx, bz);
+          if (bd < (tur === 'tavsan' ? 9 : 14) && bd > 0.01) {
+            const ax = st.x + bx / bd * 6, az = st.z + bz / bd * 6;
+            if (kara(ax, az)) { st.hx = ax; st.hz = az; st.bek = 1.2; st.kac = 1.2; }
+          }
+        }
+        if (st.kac > 0) st.kac -= dt;
         const dx = st.hx - st.x, dz = st.hz - st.z, d = Math.hypot(dx, dz);
         let yur = false;
-        if (d > 0.5) { st.x += dx / d * hiz * dt; st.z += dz / d * hiz * dt; st.yaw += (Math.atan2(dx, dz) - st.yaw) * Math.min(1, dt * 3); yur = true; }
+        const hizN = hiz * (st.kac > 0 ? 3 : 1);
+        if (d > 0.5) { st.x += dx / d * hizN * dt; st.z += dz / d * hizN * dt; st.yaw += (Math.atan2(dx, dz) - st.yaw) * Math.min(1, dt * 3); yur = true; }
         const zp = tur === 'tavsan' && yur ? Math.abs(Math.sin(t * 9)) * 0.25 : 0;
         g.position.set(st.x, zem(st.x, st.z) + zp, st.z); g.rotation.y = st.yaw;
       } });
@@ -1043,6 +1057,7 @@ export function kur(scene, opt) {
   dolasan('koyun', -330, 300, 7, 40); dolasan('koyun', 420, 230, 6, 40); dolasan('koyun', -250, -330, 6, 50);
   dolasan('keci', -640, -260, 4, 30); dolasan('keci', 830, -330, 4, 40);
   dolasan('geyik', 700, -265, 3, 30); dolasan('geyik', 560, -440, 3, 40);
+  dolasan('tavsan', -700, 430, 3, 40); dolasan('koyun', -690, 400, 4, 50); dolasan('tavsan', -760, 380, 2, 30);
   dolasan('tavsan', -120, 200, 3, 30); dolasan('tavsan', 520, 120, 3, 30); dolasan('tavsan', -760, 120, 2, 20);
   
   function leylek(p) {

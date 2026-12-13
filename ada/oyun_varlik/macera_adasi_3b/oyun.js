@@ -73,6 +73,7 @@ gunes.shadow.bias = -0.0006; gunes.shadow.normalBias = 0.04; gunes.shadow.mapSiz
 /* Atölye verisi (yayınlanmış + kilit açıksa taslak) dünya kurulmadan önce hazır olmalı */
 const ATOLYE = await (window.MaceraAtolyeHazir || Promise.resolve(null));
 const DUNYA = dunyaKur(scene, { gunesYon: GUNES_YON, atolye: ATOLYE });
+DUNYA.ben = P; /* hayvanlar oyuncuya göre kaçar */
 const GEC = gecitKur(scene);   
 yukle(0.85, 'Bayrak göndere çekiliyor…'); await bekle();
 const SE = DUNYA.SE;
@@ -166,7 +167,7 @@ ANAHTAR_EL.scale.setScalar(1.3);
 const POSTACI_K = karakter({ ten: '#f6c9a0', sac: '#5a3a28', ust: '#2f6aa3', alt: '#24486f', ayakkabi: '#24486f', sapka: 'posta', sapkaRenk: '#24486f', postaCanta: '#a0703f', biyik: true });
 scene.add(POSTACI_K.grup);   
 
-const PUSULA = pusula3B(); PUSULA.scale.setScalar(0.5); scene.add(PUSULA);   
+const PUSULA = pusula3B(); PUSULA.scale.setScalar(0.5); /* kullanıcı kararı 12-13: karakterin yanındaki pusula görünmez (sahneye eklenmez); yoldaş mantığı sürer */   
 const PB = { x: P.x, y: P.y + 2, z: P.z };
 
 const tus = { ileri: false, geri: false, sol: false, sag: false, zipla: false, ziplaBas: false, kos: false, hizli: false };
@@ -1454,12 +1455,27 @@ function yonetIsinla(x, z) {
   const gb = document.createElement('button'); gb.type = 'button'; gb.dataset.m = 'gyro';
   let GYRO = false, gAlfa = null; try { GYRO = localStorage.getItem('madMacera3bGyro') === '1'; } catch (x) {  }
   const gYaz = () => { gb.textContent = 'Telefonu çevir: ' + (GYRO ? 'açık' : 'kapalı'); };
-  const gOlay = ev => {
-    if (!GYRO || SABIT || ev.alpha == null) return;
-    if (gAlfa != null) { let d = ev.alpha - gAlfa; if (d > 180) d -= 360; if (d < -180) d += 360; kamera.yaw -= d * Math.PI / 180; kamera.bosta = 0; }
-    gAlfa = ev.alpha;
+  /* Telefonun arka yüzünün baktığı yön (W3C pusula formülü): telefon dik tutulurken de doğru çalışır (alfa tek başına dik tutuşta bozulur). */
+  const yonDerece = (al, be, ga) => {
+    const r = Math.PI / 180, x = be * r, y = ga * r, z = al * r, cY = Math.cos(y), cZ = Math.cos(z), sX = Math.sin(x), sY = Math.sin(y), sZ = Math.sin(z);
+    const vx = -cZ * sY - sZ * sX * cY, vy = -sZ * sY + cZ * sX * cY;
+    let h = Math.atan(vx / vy); if (vy < 0) h += Math.PI; else if (vx < 0) h += 2 * Math.PI;
+    return h / r;
   };
-  const gBaslat = () => { gAlfa = null; window.removeEventListener('deviceorientation', gOlay); if (GYRO) window.addEventListener('deviceorientation', gOlay); };
+  let gGeldi = 0;
+  const gOlay = ev => {
+    if (ev.alpha == null || ev.beta == null || ev.gamma == null) return;
+    gGeldi++;
+    const h = yonDerece(ev.alpha, ev.beta, ev.gamma);
+    if (GYRO && !SABIT && gAlfa != null) { let d = h - gAlfa; if (d > 180) d -= 360; if (d < -180) d += 360; kamera.yaw += d * Math.PI / 180; kamera.bosta = 0; }
+    gAlfa = h;
+  };
+  const gBaslat = () => {
+    gAlfa = null; gGeldi = 0; window.removeEventListener('deviceorientation', gOlay); window.removeEventListener('deviceorientationabsolute', gOlay);
+    if (!GYRO) return;
+    window.addEventListener('deviceorientation', gOlay);
+    setTimeout(() => { if (GYRO && !gGeldi) { window.addEventListener('deviceorientationabsolute', gOlay); setTimeout(() => { if (GYRO && !gGeldi) gb.textContent = 'Telefonu çevir: sensör yok'; }, 1500); } }, 1500);
+  };
   gYaz(); gBaslat();
   mn.insertBefore(gb, mn.querySelector('[data-m=takildim]') || null);
   mn.addEventListener('click', e => {

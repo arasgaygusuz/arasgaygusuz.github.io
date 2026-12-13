@@ -259,3 +259,9 @@ body.fb-kilitli .fb-hiz{display:none}
 .ma3b .ma-eylem button.basili{transform:scale(.93)}
 .ma3b .ma-e-var .ma-eylem .ma-e{background:radial-gradient(circle at 35% 25%,#fff3b0,#ffc72b 62%,#d98a00)}
 .ma-dokunmatik .ma3b-harita-dug{top:auto;right:14px;bottom:calc(182px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffff,#e6edf5);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 16px rgba(0,0,0,.3)}
+
+/* v2 telefon: üst çubuk üst üste binmesin — düğmeler üst satırda, ekip/ilerleme ikinci satırda, bildirimler onun altında */
+@media (max-width:560px){
+  html body .ma-sol-ust,html body .ma-dokunmatik .ma-sol-ust{top:calc(64px + env(safe-area-inset-top))}
+  html body .ma-toastlar{top:calc(142px + env(safe-area-inset-top))}
+}
