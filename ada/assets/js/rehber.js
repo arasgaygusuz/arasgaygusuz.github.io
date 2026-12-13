@@ -37,13 +37,28 @@ function Rehber(o){
 
  const w=document.createElement('div');w.className='rh';w.setAttribute('aria-live','polite');
  w.innerHTML='<div class="rh-balon" hidden><div class="rh-ad">'+esc(ad)+'</div><p class="rh-yazi"></p><div class="rh-dug"></div></div>'+
-  '<button type="button" class="rh-kim" aria-label="'+esc(ad)+': ne yapacağımı söyle">'+pusulaSVG()+'<span class="rh-dalga" aria-hidden="true"></span></button>'+
+  '<button type="button" class="rh-abc" aria-label="Yazıyı aç/kapat" aria-pressed="true" title="Yazıyı aç/kapat">abc</button>'+'<button type="button" class="rh-kim" aria-label="'+esc(ad)+': ne yapacağımı söyle">'+pusulaSVG()+'<span class="rh-dalga" aria-hidden="true"></span></button>'+
   '<div class="rh-menu" hidden><b>'+esc(ad)+'</b><button type="button" data-rh="tekrar">Tekrar söyle</button><button type="button" data-rh="ses"></button><button type="button" data-rh="hiz"></button><button type="button" data-rh="altyazi"></button><button type="button" data-rh="muzik"></button><button type="button" data-rh="efekt"></button></div>';
  kok.append(w);
  const $=s=>w.querySelector(s),balonEl=$('.rh-balon'),yaziEl=$('.rh-yazi'),dugEl=$('.rh-dug'),menu=$('.rh-menu'),agizlar=()=>document.querySelectorAll('.rh-agiz');
  function menuYaz(){$('[data-rh=ses]').textContent='Ses: '+(R.ayar.ses?'Açık':'Kapalı');$('[data-rh=hiz]').textContent='Hız: '+String(R.ayar.hiz).replace('.',',')+'x';$('[data-rh=altyazi]').textContent='Altyazı: '+(R.ayar.altyazi?'Açık':'Kapalı');$('[data-rh=muzik]').textContent='Müzik: '+(MadSes.ayar.muzik?'Açık':'Kapalı');$('[data-rh=efekt]').textContent='Efektler: '+(MadSes.ayar.efekt?'Açık':'Kapalı')}
  menuYaz();
- $('.rh-kim').addEventListener('click',e=>{e.stopPropagation();sfx('tik');if(aktif||ogr){menu.hidden=!menu.hidden;return}
+ /* v2: sürüklenebilir yüzer pusula, abc (yazı aç/kapat), menü ekran içinde */
+ (function(){const kim=$('.rh-kim'),abc=$('.rh-abc'),YER='madRehberYer';let s=null;
+  function abcYaz(){abc.setAttribute('aria-pressed',R.ayar.altyazi?'true':'false');abc.classList.toggle('kapali',!R.ayar.altyazi)}
+  abc.addEventListener('click',e=>{e.stopPropagation();R.ayar.altyazi=!R.ayar.altyazi;w.classList.toggle('rh-altyazisiz',!R.ayar.altyazi);kaydet();menuYaz();abcYaz();if(o.ayarDegisti)o.ayarDegisti(R.ayar)});
+  abcYaz();
+  function uygula(x,y){const r=w.getBoundingClientRect(),W=innerWidth,H=innerHeight;x=Math.max(4,Math.min(W-r.width-4,x));y=Math.max(4,Math.min(H-r.height-4,y));w.style.left=x+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto';w.classList.toggle('rh-sag',x+r.width/2>W/2);w.classList.toggle('rh-alt-yarim',y+r.height/2>H/2)}
+  try{const k=JSON.parse(localStorage.getItem(YER)||'null');if(k&&typeof k.x==='number'&&typeof k.y==='number')requestAnimationFrame(()=>uygula(k.x*innerWidth,k.y*innerHeight))}catch(e){}
+  kim.addEventListener('pointerdown',e=>{e.stopPropagation();s={x:e.clientX,y:e.clientY,r:w.getBoundingClientRect(),h:false};try{kim.setPointerCapture(e.pointerId)}catch(x){}});
+  kim.addEventListener('pointermove',e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.h&&Math.hypot(dx,dy)<8)return;s.h=true;uygula(s.r.left+dx,s.r.top+dy)});
+  const bit=()=>{if(!s)return;if(s.h){R._surukle=true;const r=w.getBoundingClientRect();try{localStorage.setItem(YER,JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}))}catch(e){}}s=null};
+  kim.addEventListener('pointerup',bit);kim.addEventListener('pointercancel',bit);
+  addEventListener('resize',()=>{if(w.style.top){const r=w.getBoundingClientRect();uygula(r.left,r.top)}});
+  function menuKonum(){if(menu.hidden)return;const b=kim.getBoundingClientRect(),W=innerWidth,H=innerHeight;menu.style.position='fixed';menu.style.maxHeight=(H-16)+'px';menu.style.overflow='auto';const mw=menu.offsetWidth,mh=menu.offsetHeight;const x=Math.max(8,Math.min(W-mw-8,b.left));let y=b.top-mh-8;if(y<8)y=Math.min(H-mh-8,b.bottom+8);menu.style.left=x+'px';menu.style.top=Math.max(8,y)+'px';menu.style.right='auto';menu.style.bottom='auto'}
+  new MutationObserver(menuKonum).observe(menu,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',menuKonum)})();
+ $('.rh-kim').addEventListener('click',e=>{e.stopPropagation();if(R._surukle){R._surukle=false;return}sfx('tik');if(aktif||ogr){menu.hidden=!menu.hidden;return}
   if(anlatSon){R.anlat(anlatSon.id,anlatSon.op);return}
   const id=o.yardim?o.yardim():sonId;if(id&&P(id)){soyle(id,{oncelik:2});return}
   menu.hidden=!menu.hidden});
@@ -101,7 +116,7 @@ function Rehber(o){
  function dongu(){const a=aktif;if(!a)return;
   if(a.ses&&!R.ayar.ses){a.sTop=au.currentTime;a.t0=performance.now();a.ses=false;au.pause()}
   const t=simdi(a);let i=0;for(let k=0;k<a.cs;k++)if(t>=a.ts[k]-.02)i=k;
-  if(i!==a.i){a.i=i;const c=a.p.c[i];if(!a.op.anlat)balonGoster(R.ayar.altyazi||!a.ses?c.y:'',a.op.durdurulabilir===false?'':'<button type="button" data-rh="dur">Durdur</button><button type="button" data-rh="menu">Ayarlar</button>');
+  if(i!==a.i){a.i=i;const c=a.p.c[i];if(!a.op.anlat)balonGoster(R.ayar.altyazi||!a.ses?c.y:'',a.op.durdurulabilir===false?'':'<button type="button" data-rh="dur" aria-label="Sesi durdur" title="Konuşmayı durdur">■ Sesi durdur</button><button type="button" data-rh="menu">Ayarlar</button>');
    if(a.kartEl)vurgu(a.kartEl,c.h);if(a.op.cumle)a.op.cumle(i,c);if(kanca)kancaSahne(c.s)}
   if(a.op.kart&&performance.now()-(a.kt||0)>400){a.kt=performance.now();if(kartTazele(a)&&a.i>=0)vurgu(a.kartEl,a.p.c[a.i].h)}
   const z=a.p.zarf;let ag=0;if(z){const k=Math.floor(t*ZHZ);ag=k<z.length?+z[k]/9:0}else ag=a.ses||t>a.son?0:(.35+.35*Math.sin(t*18))*(Math.sin(t*5.3)>-.6?1:0);

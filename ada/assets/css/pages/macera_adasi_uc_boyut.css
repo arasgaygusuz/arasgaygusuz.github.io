@@ -194,10 +194,6 @@ body.fb-kilitli .fb-hiz{display:none}
 @media (max-width:520px){.ma-kb-modal .ma-modal-ic{padding:10px 8px 8px}.ma-kb-siklar{gap:6px}.ma-kb-sik{font-size:14px;padding:8px 4px}}
 @media (max-height:640px){.ma-kb-sik canvas{width:min(72px,18vw)}.ma-kb-soru{margin:4px 4px 6px}}
 
-body.ma-pano-acik .ma .rh{top:6px;bottom:auto;left:auto;right:6px;flex-direction:row;max-width:min(300px,60vw);z-index:1200}
-body.ma-pano-acik .rh .rh-kim,body.ma-pano-acik .rh .rh-kim:hover:not(:disabled){width:36px;height:40px}
-body.ma-pano-acik .rh .rh-balon{max-width:min(240px,50vw);padding:5px 9px}
-body.ma-pano-acik .rh .rh-yazi{font-size:12px}
 
 
 .ma3b-or{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(720px,calc(100vw - 24px));pointer-events:auto}
@@ -252,3 +248,14 @@ body.ma-pano-acik .rh .rh-yazi{font-size:12px}
   .ma3b-or-kart-metin{font-size:13px}
   .ma3b-or-kartlar{max-height:28vh}
 }
+
+/* v2 HUD: profesyonel düğmeler (ikonlu), harita düğmesi menüye binmez */
+.ma3b .ma-eylem button{border:0;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -7px 14px rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.9),0 9px 18px rgba(0,0,0,.35);transition:transform .08s}
+.ma3b .ma-eylem button svg{width:62%;height:62%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ma3b .ma-eylem .ma-zipla{background:radial-gradient(circle at 35% 25%,#8fd0ff,#2f86ea 60%,#1a4aa6);font-size:0}
+.ma3b .ma-eylem .ma-e{background:radial-gradient(circle at 35% 25%,#ffe58a,#f2a81d 62%,#b66a05);color:#3a2300;font-size:0;position:absolute}
+.ma3b .ma-eylem .ma-e svg{stroke:#3a2300;filter:none}
+.ma3b .ma-eylem .ma-e i{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#3a2300;color:#ffe58a;font:900 13px/22px system-ui;font-style:normal;text-align:center}
+.ma3b .ma-eylem button.basili{transform:scale(.93)}
+.ma3b .ma-e-var .ma-eylem .ma-e{background:radial-gradient(circle at 35% 25%,#fff3b0,#ffc72b 62%,#d98a00)}
+.ma-dokunmatik .ma3b-harita-dug{top:auto;right:14px;bottom:calc(182px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffff,#e6edf5);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 16px rgba(0,0,0,.3)}

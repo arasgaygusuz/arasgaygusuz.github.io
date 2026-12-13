@@ -10,6 +10,8 @@ import { parkurKur } from './ada_parkur.js';
 import { zamanlayiciKur, kartGoreviKur, kartTip } from './ada_zamanlayici.js';
 import { kimbilirKur } from './ada_kimbilir.js';
 import { orientKur } from './ada_orient.js';
+import { cokOyuncuKur } from './ada_cok.js';
+import { COK_AYAR } from './ada_cok_ayar.js';
 import { simgeCiz } from './ada_bilbakalim.js';
 import { gecitKur, KOPRU_GOREV, KOPRU_KADEME, kopruCalistir } from './ada_gecit.js';
 
@@ -19,6 +21,10 @@ const SAHNE = document.getElementById('ma3bSahne'), ETK = document.getElementByI
 const YUK = document.getElementById('ma3bYukle'), yukBar = YUK.querySelector('em'), yukYazi = YUK.querySelector('span');
 const V = window.MaceraAdasiVeri, B = (window.MaceraBolgeleri || {}).kiyi;
 const DAL = V.dallar, KAR = V.karakterler;
+let COK_ACIK = true; try { COK_ACIK = localStorage.getItem('madMacera3bCok') !== '0'; } catch (e) {  }
+if (/[?&]cevrimdisi\b/.test(location.search)) COK_ACIK = false;
+const COK = cokOyuncuKur(Object.assign({ karakterSayisi: KAR.length }, COK_AYAR));
+const COK_AV = new Map();
 const dalNo = kod => DAL.findIndex(d => d.kod === kod);
 const B3 = B.id + '3b';
 
@@ -72,7 +78,7 @@ yukle(0.85, 'Bayrak göndere çekiliyor…'); await bekle();
 const SE = DUNYA.SE;
 
 const DOKUN_HTML = IKON => '<div class="ma-sol-bolge" aria-hidden="true"></div><div class="ma3b-cubuk" aria-label="Yürü"><i></i></div>' +
-  '<div class="ma-eylem"><button type="button" class="ma-e" data-t="e" aria-label="Etkileş">E</button><button type="button" class="ma-zipla" data-t="zipla" aria-label="Zıpla">Zıpla</button></div>';
+  '<div class="ma-eylem"><button type="button" class="ma-e" data-t="e" aria-label="Etkileş"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v5c0 3-2 5-5 5h-1.5c-2 0-3.3-1-4.5-2.7L4.7 14a1.4 1.4 0 012.2-1.7L9 14"/></svg><i>E</i></button><button type="button" class="ma-zipla" data-t="zipla" aria-label="Zıpla"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l6-6 6 6"/><path d="M6 19l6-6 6 6" opacity=".6"/></svg></button></div>';
 const O = window.MaceraOrtak({
   
   nesneGeriDon: id => { const n0 = NESNE0[id]; if (!n0) return; delete S.ns[id]; if (R) R.soyle('ogretim_yeniden', { oncelik: 1 }); },   
@@ -1438,6 +1444,31 @@ function yonetIsinla(x, z) {
 (function menuKur() {
   const mn = ARA.querySelector('.ma-menu');
   if (!mn) return;
+  const cb = document.createElement('button'); cb.type = 'button'; cb.dataset.m = 'cok';
+  const cYaz = () => { cb.textContent = 'Diğer oyuncular: ' + (COK_ACIK ? 'açık' : 'kapalı'); };
+  cYaz(); mn.insertBefore(cb, mn.querySelector('[data-m=takildim]') || null);
+  mn.addEventListener('click', e => {
+    if (!e.target.closest('[data-m=cok]')) return;
+    COK_ACIK = !COK_ACIK; try { localStorage.setItem('madMacera3bCok', COK_ACIK ? '1' : '0'); } catch (x) {  } cYaz();
+  });
+  const gb = document.createElement('button'); gb.type = 'button'; gb.dataset.m = 'gyro';
+  let GYRO = false, gAlfa = null; try { GYRO = localStorage.getItem('madMacera3bGyro') === '1'; } catch (x) {  }
+  const gYaz = () => { gb.textContent = 'Telefonu çevir: ' + (GYRO ? 'açık' : 'kapalı'); };
+  const gOlay = ev => {
+    if (!GYRO || SABIT || ev.alpha == null) return;
+    if (gAlfa != null) { let d = ev.alpha - gAlfa; if (d > 180) d -= 360; if (d < -180) d += 360; kamera.yaw -= d * Math.PI / 180; kamera.bosta = 0; }
+    gAlfa = ev.alpha;
+  };
+  const gBaslat = () => { gAlfa = null; window.removeEventListener('deviceorientation', gOlay); if (GYRO) window.addEventListener('deviceorientation', gOlay); };
+  gYaz(); gBaslat();
+  mn.insertBefore(gb, mn.querySelector('[data-m=takildim]') || null);
+  mn.addEventListener('click', e => {
+    if (!e.target.closest('[data-m=gyro]')) return;
+    const ac = () => { GYRO = !GYRO; try { localStorage.setItem('madMacera3bGyro', GYRO ? '1' : '0'); } catch (x) {  } gYaz(); gBaslat(); };
+    if (!GYRO && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') ac(); }).catch(() => {});
+    } else ac();
+  });
   const b = document.createElement('button'); b.type = 'button'; b.dataset.m = 'sabitkam';
   b.textContent = SABIT ? 'Kamera: sabit' : 'Kamera: serbest';
   const tk = mn.querySelector('[data-m=takildim]'); mn.insertBefore(b, tk || null);
@@ -1588,6 +1619,30 @@ function kameraTik(dt) {
   camera.position.copy(kamera.pos); camera.lookAt(kamera.bak);
 }
 
+/* Çok oyunculu: diğer oyuncular "Oyuncu N" etiketiyle görünür; konum paylaşımı menüden kapatılabilir (?cevrimdisi ile de kapalı). */
+function cokSayi(id) { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 90; return h + 10; }
+function cokTemizle() { COK_AV.forEach(a => { scene.remove(a.av.grup); a.et.remove(); }); COK_AV.clear(); }
+function cokTik(dt, t) {
+  const oyunda = S.ekran === 'oyun' && COK_ACIK && BEN;
+  if (!oyunda) { if (COK.acikMi() || COK_AV.size) { COK.kapat(); cokTemizle(); } return; }
+  COK.ac();
+  COK.gonder({ k: S.k, x: P.x, y: P.y, z: P.z, yaw: P.yaw, hiz: P.hiz || 0 });
+  COK.temizle().forEach(o => { const a = COK_AV.get(o.id); if (a) { scene.remove(a.av.grup); a.et.remove(); COK_AV.delete(o.id); } });
+  COK.uzak.forEach(o => {
+    let a = COK_AV.get(o.id);
+    if (!a) {
+      const av = oyuncuKarakteri(KAR[o.k]); scene.add(av.grup);
+      const et = document.createElement('div'); et.className = 'ma3b-ad'; et.textContent = 'Oyuncu ' + cokSayi(o.id); ETK.appendChild(et);
+      a = { av, et, x: o.x, y: o.y, z: o.z, r: o.r }; COK_AV.set(o.id, a);
+    }
+    const k = Math.min(1, dt * 8);
+    a.x += (o.x - a.x) * k; a.y += (o.y - a.y) * k; a.z += (o.z - a.z) * k; a.r += aciFark(a.r, o.r) * k;
+    a.av.grup.position.set(a.x, a.y, a.z); a.av.grup.rotation.y = a.r;
+    a.av.anim(dt, Math.min(1.5, (o.h || 0) / 5), true, t, false);
+    const e = ekranda(ustNokta({ x: a.x, y: a.y, z: a.z }, ETIKET_YUK)); a.et.hidden = !e;
+    if (e) a.et.style.transform = 'translate(' + Math.round(e.x) + 'px,' + Math.round(e.y) + 'px) translate(-50%,-100%)';
+  });
+}
 function benTik(dt, t) {
   if (!BEN) return;
   BEN.grup.visible = S.ekran === 'oyun';
@@ -1748,7 +1803,7 @@ function dongu(simdi) {
   for (const b of BAYRAKLAR) if (sv > 0 || Math.hypot(b.mesh.position.x - kx, b.mesh.position.z - kz) < 120) bayrakDalga(b, S.t, 1);
   gunes.position.set(P.x + GUNES_YON.x * 120, P.y + GUNES_YON.y * 120, P.z + GUNES_YON.z * 120); gunes.target.position.set(P.x, P.y, P.z);
   if (S.ekran !== 'oyun') { const b = DUNYA.bayrakYer; gunes.position.set(b.x + GUNES_YON.x * 120, b.y + GUNES_YON.y * 120, b.z + GUNES_YON.z * 120); gunes.target.position.set(b.x, b.y - 8, b.z); }
-  benTik(dt, S.t); meyveSutunTik(dt, S.t); pusulaTik(dt, S.t); uzakTik(dt, S.t); duzenekTik(S.t); parcTik(dt);
+  benTik(dt, S.t); cokTik(dt, S.t); meyveSutunTik(dt, S.t); pusulaTik(dt, S.t); uzakTik(dt, S.t); duzenekTik(S.t); parcTik(dt);
   binTik(dt); topTik(dt); cicekTik(dt); telTik(S.t); yoneticiIzTik();
   isaretTik(S.t); balonlarTik(); bankOrtakTik(); martiTik();
   BBM.tik(dt, S.t, P); bbTik(); parkurTik(dt); if (S.ekran === 'oyun') ORIENT.tik(dt, S.t);
