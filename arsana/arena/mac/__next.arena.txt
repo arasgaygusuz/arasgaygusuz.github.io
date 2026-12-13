@@ -2,4 +2,4 @@
 2:I[39756,["/arsana/_next/static/chunks/05-c3ty_6dwfk.js","/arsana/_next/static/chunks/3e4ahjhku1r88.js","/arsana/_next/static/chunks/14mrh2-p_w84d.js"],"default"]
 3:I[37457,["/arsana/_next/static/chunks/05-c3ty_6dwfk.js","/arsana/_next/static/chunks/3e4ahjhku1r88.js","/arsana/_next/static/chunks/14mrh2-p_w84d.js"],"default"]
 4:[]
-0:{"rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W4","buildId":"EVv2xQAzLs1mzw9HQEvwa"}
+0:{"rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W4","buildId":"OMp1msUW4GSNha-U4NL3f"}
