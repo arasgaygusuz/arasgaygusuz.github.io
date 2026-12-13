@@ -1,0 +1,42 @@
+{
+  "surum": 1,
+  "kimbilir": [
+    {
+      "id": 1, "baslik": "Ada Soruları", "kademe": "ilkokul", "surum": 1,
+      "yerler": [{ "x": 1000, "z": 600 }, { "x": 1180, "z": 700 }],
+      "sorular": [
+        { "no": 1, "soru": "Bir bitkinin büyümesi için neler gerekir?", "yer": 0,
+          "secenekler": [{ "metin": "Su ve güneş ışığı", "simge": "damla" }, { "metin": "Tuz ve kum", "simge": "kutu" }, { "metin": "Karanlık ve soğuk", "simge": "bulut" }],
+          "dogru": 0, "aciklama": "Bitkiler su ve güneş ışığıyla büyür." },
+        { "no": 2, "soru": "Gündüz gökyüzünü aydınlatan yıldız hangisidir?", "yer": 1,
+          "secenekler": [{ "metin": "Güneş", "simge": "gunes" }, { "metin": "Ay", "simge": "bulut" }, { "metin": "Kuzey yıldızı", "simge": "halka" }],
+          "dogru": 0, "aciklama": "Güneş, Dünya'ya en yakın yıldızdır." }
+      ]
+    },
+    {
+      "id": 2, "baslik": "Bilim Köşesi", "kademe": "ortaokul", "surum": 1,
+      "yerler": [{ "x": 1300, "z": 600 }],
+      "sorular": [
+        { "no": 1, "soru": "Bitkiler fotosentez sırasında hangi gazı havaya verir?", "yer": 0,
+          "secenekler": [{ "metin": "Oksijen", "simge": "bulut" }, { "metin": "Karbondioksit", "simge": "kutu" }, { "metin": "Azot", "simge": "damla" }],
+          "dogru": 0, "aciklama": "Fotosentezde bitkiler oksijen üretir." }
+      ]
+    }
+  ],
+  "parkurlar": [
+    { "id": "p1", "sablon": "parkur", "sira": "sirali", "kademe": "ilkokul",
+      "noktalar": [{ "x": 900, "z": 500 }, { "x": 1000, "z": 560 }, { "x": 1120, "z": 520 }, { "x": 1200, "z": 640 }, { "x": 1100, "z": 760 }] },
+    { "id": "p2", "sablon": "parkur", "sira": "sirali", "kademe": "ortaokul",
+      "noktalar": [{ "x": 1300, "z": 600 }, { "x": 1400, "z": 700 }, { "x": 1350, "z": 820 }, { "x": 1220, "z": 860 }, { "x": 1160, "z": 960 }, { "x": 1000, "z": 900 }] }
+  ],
+  "oryantiring": [
+    { "id": 1, "sablon": "oryantiring", "baslik": "Ada Keşfi", "kademe": "ilkokul", "surum": 1, "evre": "acik", "ders": true,
+      "sure": [15, 20], "tamamlayan": "", "ay": "", "dis": "",
+      "noktalar": [
+        { "x": 1500, "z": 500, "kart": "Yel değirmeninin yanı", "simge": "kuzey" },
+        { "x": 1640, "z": 560, "kart": "Su kenarındaki ağaç", "simge": "yaprak" },
+        { "x": 1600, "z": 700, "kart": "Kum tepesinin üstü", "simge": "ok" },
+        { "x": 1480, "z": 760, "kart": "Fener kulesinin dibi", "simge": "fener" }
+      ] }
+  ]
+}

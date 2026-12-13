@@ -1,0 +1,20 @@
+{
+  "sema": 1,
+  "_aciklama": "Runner sınırları tek yerde. Günlük: UTC+3 günü, sahibin etiketli talep sayısı. Haftalık: son 7 gün (kayan). Tur sayımı: issue yorumundaki <!-- arsygt:tur n=N --> işaretleri (plan_tur + is_basi_max_tur, istek başına rezerve).",
+  "gunluk_istek": 5,
+  "haftalik_istek": 20,
+  "haftalik_tur": 260,
+  "istek_deposu": "arasgaygusuz/ada-istekler",
+  "yayin_deposu": "arasgaygusuz/arasgaygusuz.github.io",
+  "calistirici": "actions",
+  "plan_model": "claude-haiku-5-5",
+  "yapim_model": "sonnet",
+  "yapim_butce_usd": 2,
+  "plan_tur": 1,
+  "is_basi_max_tur": 12,
+  "is_basi_dakika": 20,
+  "is_basi_max_dosya": 6,
+  "is_basi_max_satir": 300,
+  "dosya_max_bayt": 204800,
+  "toplam_max_bayt": 1048576
+}

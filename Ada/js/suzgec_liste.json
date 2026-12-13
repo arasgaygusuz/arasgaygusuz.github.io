@@ -1,0 +1,93 @@
+{
+  "surum": 1,
+  "kufur": {
+    "tam": [
+      "am",
+      "amk",
+      "aq",
+      "got",
+      "bok",
+      "pic",
+      "oc",
+      "yarrak",
+      "ibne"
+    ],
+    "kok": [
+      "orospu",
+      "amina",
+      "amcik",
+      "yarak",
+      "siktir",
+      "sikerim",
+      "sikeyim",
+      "sikik",
+      "sikis",
+      "sicti",
+      "kahpe",
+      "pezevenk",
+      "gavat",
+      "gotver",
+      "gotunu",
+      "gotlek",
+      "serefsiz",
+      "kaltak",
+      "surtuk",
+      "ibnesi"
+    ]
+  },
+  "ingilizce": {
+    "tam": [
+      "dick",
+      "cum",
+      "fag",
+      "wtf"
+    ],
+    "kok": [
+      "fuck",
+      "shit",
+      "bitch",
+      "cunt",
+      "whore",
+      "slut",
+      "nigger",
+      "nigga",
+      "faggot",
+      "pussy",
+      "asshole",
+      "bastard"
+    ]
+  },
+  "adres": [
+    "sokak",
+    "sokagi",
+    "cadde",
+    "caddesi",
+    "mahalle",
+    "mahallesi",
+    "apartman",
+    "apartmani",
+    "bulvar",
+    "bulvari"
+  ],
+  "okul_son": [
+    "ilkokulu",
+    "ortaokulu",
+    "lisesi",
+    "anaokulu"
+  ],
+  "eposta_saglayici": [
+    "gmail",
+    "hotmail",
+    "outlook",
+    "yahoo",
+    "yandex",
+    "icloud"
+  ],
+  "kalip": {
+    "telefon_min_hane": 10,
+    "tc_hane": 11,
+    "eposta": "@|\\(at\\)|\\[at\\]",
+    "baglanti": "https?:|www\\.|\\.(com|net|org|tr|edu|gov|info|io)\\b",
+    "baglanti_bosluk": "\\b(nokta|dot)\\s*(com|tr|net|org)\\b"
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macera Adası (3B)</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Macera Adası: ekip macerası, dört bilim dalı, hayatın içinden sorunlar.">
+<link rel="stylesheet" href="assets/css/rehber.css">
+<link rel="stylesheet" href="assets/css/pages/macera_adasi.css">
+<link rel="stylesheet" href="assets/css/pages/macera_adasi_uc_boyut.css">
+<link rel="stylesheet" href="assets/css/mobil.css">
+<script src="js/yerel_sunucu.js"></script>
+</head>
+<body class="ma-sayfa">
+<div class="ma ma3b" id="maKok"
+     data-uc="yerel/esitleme"
+     data-csrf=""
+     data-kimlik="yerel"
+     data-rol="0"
+     data-yer='{"iller":[]}'>
+    <div id="ma3bSahne" aria-label="Macera Adası 3B oyun alanı"></div>
+    <div id="ma3bEtiket" aria-hidden="true"></div>
+    <div id="maArayuz"></div>
+    <div id="ma3bYukle" class="ma3b-yukle"><div><b>Macera Adası</b><span>Ada hazırlanıyor…</span><i><em></em></i></div></div>
+    <div id="ma3bYok" class="ma3b-yukle" hidden><div><b>Bu cihazda 3B açılamadı</b><span>Tarayıcını güncelleyip yeniden dene.</span></div></div>
+    <noscript><p class="ma-noscript">Macera Adası için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+</div>
+<script src="assets/js/rehber.js"></script>
+<script src="assets/js/pages/macera_adasi_veri.js"></script>
+<script src="assets/js/pages/macera_adasi_bolge_kiyi.js"></script>
+<script src="assets/js/pages/macera_adasi_rehber_veri.js"></script>
+<script src="assets/js/pages/macera_adasi_esitleme.js"></script>
+<script src="assets/js/turk_bayragi.js"></script>
+<script src="assets/js/fare_bakis.js"></script>
+<script src="assets/js/pages/macera_adasi_ortak.js"></script>
+<script src="assets/js/pages/ada_sirala.js"></script>
+<script src="js/mobil.js"></script>
+<script>
+/* WebGL denetimi: yoksa 3B modülü hiç yüklenmez */
+(function () {
+  var ok = false; try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { ok = false; }
+  if (!ok) { document.getElementById('ma3bYukle').hidden = true; document.getElementById('ma3bYok').hidden = false; window.MA3B_YOK = true; }
+})();
+</script>
+<script type="module">
+if (!window.MA3B_YOK) import('./oyun_varlik/macera_adasi_3b/oyun.js').catch(function (e) { console.error(e); document.getElementById('ma3bYukle').hidden = true; document.getElementById('ma3bYok').hidden = false; });
+</script>
+</body>
+</html>

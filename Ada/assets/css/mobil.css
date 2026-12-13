@@ -1,0 +1,31 @@
+/* Macera Adası mobil katmanı: kaydırma/zoom kapatma, yüzen çubuk, başparmak bölgesi, dokunma hedefleri */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body.ma-sayfa{overflow:hidden;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ma,.ma *{-webkit-touch-callout:none}
+.ma input,.ma textarea,.ma-alan input,.ma-alan select{-webkit-user-select:text;user-select:text}
+
+/* Yüzen yürüme çubuğu: sol yarıda parmağın dokunduğu yerde doğar; ekranın üst kısmı (HUD) hariç */
+.ma-sol-bolge{position:fixed;left:0;top:120px;bottom:0;width:50%;touch-action:none;z-index:4}
+.ma-sol-bolge::after{content:"";position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;border:2px dashed rgba(255,255,255,.45);box-sizing:border-box;pointer-events:none}
+.ma3b .ma-dokun .ma3b-cubuk{position:fixed;left:-300px;top:-300px;bottom:auto;width:120px;height:120px;margin:0;opacity:0;pointer-events:none;transition:opacity .18s;z-index:5}
+.ma3b .ma-dokun .ma3b-cubuk.aktif{opacity:1}
+.ma3b .ma-dokun .ma3b-cubuk i{left:36px;top:36px}
+
+/* Başparmak bölgesi ve safe-area */
+.ma-eylem{right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+/* Etkileş (E) yalnız yakında bir şey varken görünür; Zıpla her zaman */
+.ma-eylem .ma-e{display:none}
+.ma-e-var .ma-eylem .ma-e{display:grid}
+.ma-dokunmatik .ma-sol-ust{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}
+.ma-dokunmatik .ma-sag-ust{right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+
+/* Tam ekran: yalnız destekleyen tarayıcıda (iOS Safari'de gizli) */
+@media (max-width:560px){.ma-tam-var .ma-tam-dug{display:grid}}
+.ma-tam-yok .ma-tam-dug,.ma-tam-yok [data-m=tam]{display:none!important}
+
+/* Dokunma hedefleri en az 44x44 (yalnız dokunmatik ekranda) */
+@media (pointer:coarse){
+  .ma button{min-width:44px;min-height:44px}
+  .ma-modal,.ma-modal-ic{touch-action:pan-y}
+  .ma-menu button{min-height:44px}
+}

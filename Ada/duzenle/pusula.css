@@ -1,0 +1,72 @@
+/* Pusula'ya iş ver: Geliştiricinin düzenleme alanı. Telefon öncelikli; düğmeler en az 44px. */
+.pusula [hidden] { display: none !important; }
+.pusula { box-sizing: border-box; max-width: 680px; margin: 16px auto; padding: 0 14px 40px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2b2b2b; line-height: 1.5; }
+.pusula *, .pusula *::before, .pusula *::after { box-sizing: border-box; }
+.pusula h2 { font-size: 1.25rem; margin: 0 0 6px; }
+.pusula p { margin: 6px 0; }
+.pusula button { font: inherit; min-height: 48px; min-width: 44px; padding: 10px 16px; border-radius: 12px; border: 2px solid #b5651d; background: #fff; color: #5a3210; cursor: pointer; touch-action: manipulation; }
+.pusula button:focus-visible, .pusula textarea:focus-visible { outline: 3px solid #1d6fb5; outline-offset: 2px; }
+.pusula button:disabled { opacity: .45; cursor: not-allowed; }
+.pusula button.pusula-ana { width: 100%; min-height: 64px; font-size: 1.2rem; font-weight: 700; background: #f2a33a; border-color: #b5651d; color: #2b1a05; border-radius: 16px; }
+.pusula .pusula-kucuk { font-size: .9rem; color: #5b5b5b; }
+.pusula .pusula-panel { margin-top: 12px; padding: 14px; border: 2px solid #f2d9b0; border-radius: 16px; background: #fffaf2; }
+.pusula[data-acik="0"] .pusula-panel { display: none; }
+.pusula textarea { width: 100%; min-height: 110px; max-height: 260px; padding: 12px; font: inherit; font-size: 1.05rem; border: 2px solid #c9b59a; border-radius: 12px; resize: vertical; background: #fff; }
+.pusula .pusula-uyari { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #fde8e4; color: #7a1f10; font-weight: 600; }
+.pusula .pusula-uyari[hidden] { display: none; }
+.pusula .pusula-ipucu { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #eef6ff; color: #173d63; }
+.pusula .pusula-ipucu b { display: block; margin-bottom: 2px; }
+.pusula .pusula-ornek { display: grid; gap: 4px; margin-top: 6px; font-size: .95rem; }
+.pusula .pusula-iyi { color: #1f6a2c; }
+.pusula .pusula-kotu { color: #8a2a1a; }
+.pusula .pusula-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.pusula .pusula-satir .pusula-sayac { font-size: .9rem; color: #5b5b5b; }
+.pusula .pusula-durum { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f4f4f4; font-weight: 600; }
+.pusula .pusula-durum[data-tur="bekliyor"] { background: #fff4d6; color: #6b4a00; }
+.pusula .pusula-durum[data-tur="hata"] { background: #fde8e4; color: #7a1f10; }
+.pusula .pusula-durum[data-tur="tamam"] { background: #e3f6e8; color: #1f5a2c; }
+.pusula .pusula-ornek-etiket { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #6b4a00; color: #fff; font-size: .8rem; vertical-align: middle; }
+.pusula h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+.pusula ol.pusula-adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pusula ol.pusula-adimlar li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; padding: 10px; border-radius: 14px; background: #f7f7f7; border: 2px solid transparent; }
+.pusula ol.pusula-adimlar li .pusula-no { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #d9d9d9; color: #333; font-weight: 700; }
+.pusula ol.pusula-adimlar li b { display: block; }
+.pusula ol.pusula-adimlar li span.pusula-aciklama { font-size: .95rem; color: #444; }
+.pusula ol.pusula-adimlar li[data-durum="bitti"] .pusula-no { background: #2f8a45; color: #fff; }
+.pusula ol.pusula-adimlar li[data-durum="suruyor"] { border-color: #f2a33a; background: #fff8ea; }
+.pusula ol.pusula-adimlar li[data-durum="suruyor"] .pusula-no { background: #f2a33a; color: #2b1a05; }
+.pusula ol.pusula-adimlar li[data-durum="hata"] { border-color: #c0432a; background: #fdf0ee; }
+.pusula ol.pusula-adimlar li[data-durum="hata"] .pusula-no { background: #c0432a; color: #fff; }
+.pusula .pusula-bu-ne { margin-top: 4px; font-size: .92rem; color: #36506b; }
+.pusula .pusula-gecmis { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pusula .pusula-gecmis li { padding: 10px; border: 2px solid #e2e2e2; border-radius: 12px; background: #fff; }
+.pusula .pusula-gecmis li .pusula-kisa { display: block; word-break: break-word; }
+.pusula .pusula-gecmis li .pusula-kucuk { display: block; margin: 4px 0 8px; }
+.pusula .pusula-gecmis li button { width: 100%; }
+.pusula .pusula-bos { color: #666; font-style: italic; }
+.pusula .pusula-sozluk { margin-top: 10px; font-size: .92rem; color: #444; }
+.pusula .pusula-sozluk dt { font-weight: 700; margin-top: 6px; }
+.pusula .pusula-sozluk dd { margin: 0 0 4px 0; }
+@media (max-width: 420px) {
+  .pusula { padding: 0 10px 32px; }
+  .pusula button { width: 100%; }
+  .pusula .pusula-satir button { width: auto; flex: 1 1 140px; }
+  .pusula ol.pusula-adimlar li { grid-template-columns: 36px 1fr; }
+  .pusula ol.pusula-adimlar li .pusula-no { width: 36px; height: 36px; }
+}
+
+/* Geliştirici girişi katmanı ve Pusula ek stilleri */
+.gk-kapi { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(255, 250, 240, .97); }
+.gk-kapi[hidden] { display: none !important; }
+.gk-kart { max-width: 420px; width: 100%; }
+.gk-kart input { width: 100%; min-height: 48px; font: inherit; padding: 10px; border: 2px solid #c9b59a; border-radius: 12px; }
+#atCikis[hidden] { display: none !important; }
+.pusula-durum { padding: 12px; border-radius: 12px; border: 2px solid #c9b59a; background: #fff; font-weight: 600; }
+.pusula-durum[data-tur="surer"] { border-color: #1d6fb5; }
+.pusula-durum[data-tur="tamam"] { border-color: #2e7d32; background: #eef8ea; }
+.pusula-durum[data-tur="hata"] { border-color: #b3261e; background: #fdeceb; }
+.pusula-durum[data-tur="buyuk"] { border-color: #b5651d; background: #fff4e0; }
+.pusula-nasil { margin-top: 16px; padding: 10px 14px; border: 2px solid #f2d9b0; border-radius: 12px; background: #fffaf2; }
+.pusula-nasil summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.pusula-sozluk dt { font-weight: 700; margin-top: 8px; }
+.pusula-sozluk dd { margin: 2px 0 0 0; }

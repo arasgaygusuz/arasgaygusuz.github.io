@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geliştirici Atölyesi</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="atolye.css">
+<link rel="stylesheet" href="pusula.css">
+</head>
+<body class="at-sayfa">
+<header class="at-ust">
+  <h1>Geliştirici Atölyesi</h1>
+  <div class="at-ust-dug">
+    <button type="button" class="at-dug" id="atGeriAl" title="Geri al">Geri al</button>
+    <button type="button" class="at-dug" id="atYinele" title="Yinele">Yinele</button>
+    <button type="button" class="at-dug at-birincil" id="atKaydet">Kaydet</button>
+    <button type="button" class="at-dug" id="atDisa">Dışa aktar</button>
+    <button type="button" class="at-dug" id="atIce">İçe aktar</button>
+    <button type="button" class="at-dug" id="atSifirla">Sıfırla (özgün ada)</button>
+    <button type="button" class="at-dug at-birincil" id="atYayinla">Yayınla</button>
+    <button type="button" class="at-dug" id="atCikis" hidden>Çıkış</button>
+  </div>
+  <input type="file" id="atIceDosya" accept="application/json,.json" hidden>
+</header>
+
+<main class="at-ana">
+  <p class="at-mesaj" id="atMesaj" role="status" aria-live="polite"></p>
+
+  <section class="at-kart" aria-label="Nesne ekle">
+    <h2>Ekle</h2>
+    <div class="at-araclar">
+      <button type="button" class="at-arac" data-arac="bina">Bina</button>
+      <button type="button" class="at-arac" data-arac="agac">Ağaç</button>
+      <button type="button" class="at-arac" data-arac="yol">Yol</button>
+      <button type="button" class="at-arac" data-arac="tabela">Tabela</button>
+      <button type="button" class="at-arac" data-arac="sakin">Sakin</button>
+      <button type="button" class="at-arac" data-arac="gorev">Görev noktası</button>
+      <button type="button" class="at-arac" data-arac="parkur">Parkur</button>
+      <button type="button" class="at-arac" data-arac="kb">Kim Bilir?</button>
+      <button type="button" class="at-arac" data-arac="orient">Oryantiring</button>
+    </div>
+    <p class="at-ipucu" id="atAracIpucu">Bir nesne seç, sonra haritada bir yere dokun.</p>
+  </section>
+
+  <div class="at-harita-sar">
+    <div class="at-harita" id="atHarita" role="application" aria-label="Ada haritası"></div>
+  </div>
+
+  <section class="at-kart" id="atSecim" hidden aria-label="Seçili nesne">
+    <h2 id="atSecimAd">Seçili nesne</h2>
+    <div class="at-araclar">
+      <button type="button" class="at-dug" id="atDondur">Döndür</button>
+      <button type="button" class="at-dug" id="atBuyut">Büyüt</button>
+      <button type="button" class="at-dug" id="atKucult">Küçült</button>
+      <button type="button" class="at-dug at-tehlike" id="atNesneSil">Sil</button>
+      <button type="button" class="at-dug" id="atNesneKapat">Kapat</button>
+    </div>
+  </section>
+
+  <section class="at-kart" id="atTaslak" hidden aria-label="Yeni parkur ya da oryantiring">
+    <h2 id="atTaslakAd">Yeni parkur</h2>
+    <p class="at-ipucu" id="atTaslakIpucu"></p>
+    <label class="at-etiket">Kademe
+      <select id="atKademe">
+        <option value="ilkokul">İlkokul</option>
+        <option value="ortaokul">Ortaokul</option>
+        <option value="lise">Lise</option>
+      </select>
+    </label>
+    <label class="at-etiket" id="atTaslakBaslikKap" hidden>Ad
+      <input type="text" id="atTaslakBaslik" maxlength="40" autocomplete="off">
+    </label>
+    <p class="at-uyari" id="atTaslakUyari"></p>
+    <div class="at-araclar">
+      <button type="button" class="at-dug at-birincil" id="atTaslakBitir">Bitti</button>
+      <button type="button" class="at-dug" id="atTaslakIptal">Vazgeç</button>
+    </div>
+  </section>
+
+  <section class="at-kart" id="atKB" hidden aria-label="Kim Bilir sorusu">
+    <h2>Kim Bilir? sorusu</h2>
+    <label class="at-etiket">Soru
+      <input type="text" id="atKbSoru" maxlength="120" autocomplete="off">
+      <span class="at-uyari" data-uyari-icin="atKbSoru"></span>
+    </label>
+    <fieldset class="at-secenekler">
+      <legend>Seçenekler (doğru olanı işaretle)</legend>
+      <label class="at-sik"><input type="radio" name="atDogru" value="0" checked><input type="text" id="atKbS0" maxlength="40" autocomplete="off" aria-label="1. seçenek"></label>
+      <label class="at-sik"><input type="radio" name="atDogru" value="1"><input type="text" id="atKbS1" maxlength="40" autocomplete="off" aria-label="2. seçenek"></label>
+      <label class="at-sik"><input type="radio" name="atDogru" value="2"><input type="text" id="atKbS2" maxlength="40" autocomplete="off" aria-label="3. seçenek"></label>
+      <span class="at-uyari" data-uyari-icin="atKbS0"></span>
+    </fieldset>
+    <label class="at-etiket">İpucu (isteğe bağlı)
+      <input type="text" id="atKbIpucu" maxlength="80" autocomplete="off">
+      <span class="at-uyari" data-uyari-icin="atKbIpucu"></span>
+    </label>
+    <div class="at-araclar">
+      <button type="button" class="at-dug at-birincil" id="atKbEkle">Soruyu ekle</button>
+      <button type="button" class="at-dug" id="atKbVazgec">Vazgeç</button>
+    </div>
+  </section>
+
+  <section class="at-kart" aria-label="Ayarlar">
+    <h2>Ada</h2>
+    <label class="at-etiket">Ada adı
+      <input type="text" id="atAd" maxlength="24" autocomplete="off">
+      <span class="at-uyari" id="atAdUyari"></span>
+    </label>
+    <div class="at-etiket">Renk
+      <div class="at-araclar" id="atRenkler"></div>
+    </div>
+    <div class="at-etiket">Zaman
+      <div class="at-araclar">
+        <button type="button" class="at-dug" data-zaman="gunduz">Gündüz</button>
+        <button type="button" class="at-dug" data-zaman="gece">Gece</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="at-kart" aria-label="Eklenenler">
+    <h2>Eklenenler</h2>
+    <ul class="at-liste" id="atListe"></ul>
+  </section>
+</main>
+
+<div class="at-balon" id="atBalon" hidden></div>
+
+<div class="gk-kapi" id="gkKapi" hidden>
+  <section class="at-kart gk-kart" aria-labelledby="gkBaslik">
+    <h2 id="gkBaslik">Geliştirici girişi</h2>
+    <p id="gkMesaj" role="status" aria-live="polite">Şifreyi bir kez yaz; bu tarayıcı hatırlar.</p>
+    <label class="at-etiket">Şifre
+      <input type="password" id="gkSifre" autocomplete="current-password" maxlength="200">
+    </label>
+    <div class="at-araclar">
+      <button type="button" class="at-dug at-birincil" id="gkGir">Gir</button>
+    </div>
+  </section>
+</div>
+
+<script src="../js/suzgec.js"></script>
+<script src="../js/kilit.js"></script>
+<script src="kapi.js"></script>
+<script src="pusula.js"></script>
+<script src="atolye.js"></script>
+</body>
+</html>
