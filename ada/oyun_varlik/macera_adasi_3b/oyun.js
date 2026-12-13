@@ -152,7 +152,7 @@ let BEN = null;
 function karakterKur() {
   if (BEN && BEN.k === S.k) return;
   if (BEN) scene.remove(BEN.grup);
-  BEN = oyuncuKarakteri(KAR[S.k]); BEN.k = S.k; scene.add(BEN.grup);
+  BEN = oyuncuKarakteri(KAR[S.k], DAL[KAR[S.k].dal].renk); BEN.k = S.k; scene.add(BEN.grup);
 }
 function yerlestir(x, z, yaw) {
   P.x = x; P.z = z; P.y = zeminBul(x, z, 200)[0]; P.vx = P.vy = P.vz = 0; if (yaw != null) P.yaw = yaw;
@@ -570,19 +570,22 @@ function kusSurusu() { for (let i = 0; i < 30; i++) parcEkle(P.x + (Math.random(
 
 function karakterOnizle(cv, i) {
   const g = cv.getContext('2d'), K = KAR[i], w = cv.width, h = cv.height;
-  g.clearRect(0, 0, w, h); const s = Math.min(w, h) / 64; g.save(); g.translate(w / 2, h * 0.95); g.scale(s * (K.boy || 1), s * (K.boy || 1));
+  g.clearRect(0, 0, w, h); const s = Math.min(w, h) / 64, bs = K.boy || 1; g.save(); g.translate(w / 2, h * 0.95); g.scale(s * bs, s * bs);
   g.fillStyle = K.pantolon; g.fillRect(-7, -22, 6, 20); g.fillRect(1, -22, 6, 20);
-  g.fillStyle = '#ffffff'; g.fillRect(-8, -3, 7, 3); g.fillRect(1, -3, 7, 3);
+  g.fillStyle = K.ayakkabi || '#ffffff'; g.fillRect(-8, -3, 7, 3); g.fillRect(1, -3, 7, 3);
+  if (K.taban) { g.fillStyle = K.taban; g.fillRect(-8.5, -0.2, 8, 1); g.fillRect(0.5, -0.2, 8, 1); }
+  if (K.corap) { g.fillStyle = K.corap; g.fillRect(-8, -5, 7, 2); g.fillRect(1, -5, 7, 2); }
   g.fillStyle = K.gomlek; g.beginPath(); g.moveTo(-10, -22); g.lineTo(10, -22); g.lineTo(8, -40); g.lineTo(-8, -40); g.closePath(); g.fill();
+  if (K.cep) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(-5, -30, 10, 4); }
+  if (K.serit) { g.fillStyle = K.serit; g.fillRect(-7.8, -21, 1, 18); g.fillRect(6.8, -21, 1, 18); }
+  if (K.kapuson) { g.fillStyle = K.kapuson; g.beginPath(); g.ellipse(0, -41, 10, 6, 0, 0, 6.28); g.fill(); }
   g.fillStyle = K.ten; g.beginPath(); g.arc(0, -50, 11, 0, 6.28); g.fill();
   g.fillStyle = K.sac; g.beginPath(); g.arc(0, -52, 11.5, Math.PI, 0); g.fill();
+  if (K.sacStil === 'yana' || K.sacStil === 'uzunYana') { g.beginPath(); g.ellipse(-3, -56, 7, 2.6, -0.4, 0, 6.28); g.fill(); }
   g.fillStyle = '#16243a'; g.beginPath(); g.arc(-4, -49, 1.6, 0, 6.28); g.arc(4, -49, 1.6, 0, 6.28); g.fill();
-  if (K.kapuson) { g.fillStyle = K.gomlek; g.beginPath(); g.ellipse(0, -41, 12, 4, 0, 0, 6.28); g.fill(); }
-  if (K.kanguruCep) { g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(-6, -30, 12, 6); }
-  if (K.bagcik) { g.strokeStyle = K.bagcik; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-2, -39); g.lineTo(-2, -32); g.moveTo(2, -39); g.lineTo(2, -32); g.stroke(); }
-  if (K.kulaklikBoyun) { g.strokeStyle = '#16161c'; g.lineWidth = 2; g.beginPath(); g.arc(0, -41, 9, 0.15, Math.PI - 0.15); g.stroke(); g.fillStyle = '#101014'; g.beginPath(); g.arc(-8, -37, 3.4, 0, 6.28); g.arc(8, -37, 3.4, 0, 6.28); g.fill(); }
-  if (K.gozluk) { g.strokeStyle = K.gozlukRenk || '#b4b9c0'; g.lineWidth = 0.9; g.beginPath(); g.arc(-4, -49, 3.4, 0, 6.28); g.moveTo(7.4, -49); g.arc(4, -49, 3.4, 0, 6.28); g.moveTo(-0.6, -49); g.lineTo(0.6, -49); g.stroke(); }
-  if (K.toka) { g.fillStyle = K.toka; g.fillRect(-11.5, -55, 2, 4); }
+  if (K.gozluk) { g.strokeStyle = K.gozluk; g.lineWidth = 1.1; g.beginPath(); g.arc(-4, -49, 3.3, 0, 6.28); g.arc(4, -49, 3.3, 0, 6.28); g.moveTo(-0.7, -49); g.lineTo(0.7, -49); g.stroke(); }
+  if (K.toka) { g.fillStyle = K.toka; g.fillRect(5, -56, 4.5, 2); }
+  if (K.kulaklikBoyun) { g.strokeStyle = '#121216'; g.lineWidth = 2.2; g.beginPath(); g.arc(0, -40, 10, 0.2, Math.PI - 0.2); g.stroke(); g.fillStyle = '#121216'; g.beginPath(); g.arc(-7, -37, 3, 0, 6.28); g.arc(7, -37, 3, 0, 6.28); g.fill(); }
   g.restore();
 }
 
@@ -1178,7 +1181,7 @@ function uzakTik(dt, t) {
     const onceki = u.m3; u.m3 = q;
     if (onceki && !koltuk && Math.hypot(q.x - onceki.x, q.z - onceki.z) > 40) telSutun(q.x, q.y, q.z);   
     const hiz = onceki ? Math.hypot(q.x - onceki.x, q.z - onceki.z) / Math.max(dt, 1e-3) : 0;
-    if (!u.kar || u.kar.k !== u.k) { if (u.kar) scene.remove(u.kar.grup); u.kar = oyuncuKarakteri(KAR[u.k] || KAR[0]); u.kar.k = u.k; u.kar.u = u; scene.add(u.kar.grup); UZAK_KAR.set(u.id, u.kar); }
+    if (!u.kar || u.kar.k !== u.k) { if (u.kar) scene.remove(u.kar.grup); { const uK = KAR[u.k] || KAR[0]; u.kar = oyuncuKarakteri(uK, DAL[uK.dal].renk); } u.kar.k = u.k; u.kar.u = u; scene.add(u.kar.grup); UZAK_KAR.set(u.id, u.kar); }
     u.kar.grup.position.set(q.x, q.y, q.z); u.kar.grup.rotation.y = q.yaw;
     u.kar.anim(dt, Math.min(hiz, 8) / 5, !!(q.f & 1) || !!(q.f & 4), t, !!u.kol);
     if (koltuk && DUNYA.bancak && DUNYA.bancak[koltuk.oy]) sitPoz(u.kar, t, koltuk.oy);
@@ -1653,7 +1656,7 @@ function cokTik(dt, t) {
   COK.uzak.forEach(o => {
     let a = COK_AV.get(o.id);
     if (!a) {
-      const av = oyuncuKarakteri(KAR[o.k]); scene.add(av.grup);
+      const av = oyuncuKarakteri(KAR[o.k], DAL[KAR[o.k].dal].renk); scene.add(av.grup);
       const et = document.createElement('div'); et.className = 'ma3b-ad'; et.textContent = 'Oyuncu ' + cokSayi(o.id); ETK.appendChild(et);
       a = { av, et, x: o.x, y: o.y, z: o.z, r: o.r }; COK_AV.set(o.id, a);
     }

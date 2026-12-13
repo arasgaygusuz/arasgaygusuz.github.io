@@ -12,19 +12,22 @@ window.MaceraAdasiVeri = {
   ],
   
   karakterler: [
-    { ad: 'Pergel', dal: 0, gomlek: '#3d9bff', pantolon: '#2a3d66', sac: '#3b2416', ten: '#f2c7a0', sapka: 'kasket', sacStil: 'kisa' },
-    { ad: 'Terazi', dal: 0, gomlek: '#5fc3ff', pantolon: '#34466e', sac: '#1d1d24', ten: '#c98e62', sapka: 'yok', sacStil: 'atkuyrugu' },
-    { ad: 'Şalter', dal: 1, gomlek: '#9b7bff', pantolon: '#2f2a55', sac: '#c96b2c', ten: '#f5d2b3', sapka: 'kulaklik', sacStil: 'kisa' },
-    { ad: 'Devre', dal: 1, gomlek: '#b99bff', pantolon: '#3a3366', sac: '#24160f', ten: '#a8714c', sapka: 'yok', sacStil: 'topuz' },
-    { ad: 'Rota', dal: 2, gomlek: '#21b89c', pantolon: '#1f4a45', sac: '#5a3a22', ten: '#e9b890', sapka: 'gezgin', sacStil: 'kisa' },
-    { ad: 'Kervan', dal: 2, gomlek: '#4fd1b5', pantolon: '#245550', sac: '#120d0b', ten: '#d7a274', sapka: 'yok', sacStil: 'orgu' },
-    { ad: 'Fırça', dal: 3, gomlek: '#ff6f91', pantolon: '#5a2440', sac: '#e2b04a', ten: '#f6d5bb', sapka: 'bere', sacStil: 'kisa' },
-    { ad: 'Çevik', dal: 3, gomlek: '#ff9a5a', pantolon: '#5c3320', sac: '#2b1a12', ten: '#b97d55', sapka: 'bant', sacStil: 'daginik' },
-    /* Ayrıntılı iki karakter (kullanıcı isteği 12-13): görünüş tarif edilerek stilize edildi; fotoğraf/doku kullanılmaz. */
-    { ad: 'Siyah', dal: 2, ozel: true, gomlek: '#6e7752', pantolon: '#636b4a', sac: '#33201a', ten: '#f2d3b8', sapka: 'yok', sacStil: 'yana', ayakkabi: '#3b3f34', taban: '#ece6d6', canta: '',
-      boy: 1.08, kapuson: true, kanguruCep: true, bagcik: '#e8dfc8', gozluk: true, gozlukRenk: '#d9b24f', kabarik: true, tutam: true, bol: true, yanSerit: '#d6c8a6', corap: '#cdb892', lastik: '#58603f', kulaklikBoyun: true },
-    { ad: 'Sarı', dal: 3, ozel: true, gomlek: '#16171b', pantolon: '#0f1013', sac: '#e3cd8e', ten: '#f6dcc6', sapka: 'yok', sacStil: 'yana', ayakkabi: '#0c0c0f', taban: '#d9d9de', canta: '',
-      boy: 0.9, kapuson: true, bagcik: '#e8dfc8', kulaklikBoyun: true, toka: '#08080a', lastik: '#08080a', acikAlin: true, kulakAcik: true, corap: '#0c0c0f' }
+    { ad: 'Pergel', dal: 0, ten: '#eec3a0', sac: '#4a2e1c', sacStil: 'kisa', sapka: 'kasket', sapkaRenk: '#3d9bff', gomlek: '#3d9bff', ustTip: 'tisort', onluk: '#f4f7fb', cetvel: true, pantolon: '#2a3d66', altTip: 'sort', corap: '#ffffff', ayakkabi: '#ffffff', ayakkabi2: '#3d9bff', rozetY: 0.2, rozetX: 0.07 },
+    { ad: 'Terazi', dal: 0, ten: '#c98e62', sac: '#1d1d24', sacStil: 'atkuyrugu', sacBag: '#3d9bff', sapka: 'yok', gomlek: '#fff3c4', ustTip: 'tisort', salopet: '#3d7bd9', pantolon: '#3d7bd9', ayakkabi: '#ffffff', ayakkabi2: '#3d9bff', buyutec: true, rozetY: 0.18, rozetX: 0, boy: 0.97 },
+    { ad: 'Şalter', dal: 1, ten: '#f5d2b3', sac: '#c96b2c', sac2: '#de8440', sacStil: 'kabarik', sapka: 'kulaklik', sapkaRenk: '#9b7bff', gomlek: '#9b7bff', ustTip: 'sweat', pantolon: '#4a4560', lastik: '#3b374d', ayakkabi: '#c6f36b', kolye: '#ffd23f', rozetYok: true, boy: 0.95 },
+    { ad: 'Devre', dal: 1, ten: '#8d5a3b', sac: '#1c120d', sacStil: 'ikiPonpon', sacBag: '#b99bff', sapka: 'yok', gomlek: '#ffffff', yelek: '#b99bff', yelekSisme: true, pantolon: '#3a3366', ayakkabi: '#ffffff', ayakkabi2: '#b99bff', bilekBant: '#3fe0e0', kasKoyu: 1, boy: 0.98 },
+    { ad: 'Rota', dal: 2, ten: '#d9a27a', sac: '#5a3a22', sacStil: 'kivircik', sapka: 'gezgin', sapkaRenk: '#e9d6a8', sapkaBant: '#21b89c', gomlek: '#fff3c4', ustTip: 'tisort', yelek: '#21b89c', yelekCep: true, pantolon: '#8b7a55', altTip: 'sort', corap: '#f4f1ea', uzunCorap: true, ayakkabi: '#7a5230', taban: '#3b2c2c', bot: true, canta: '#f2a93b', harita: true, boy: 1.02 },
+    { ad: 'Kervan', dal: 2, ten: '#c98e62', sac: '#120d0b', sacStil: 'ikiOrgu', sacBag: '#4fd1b5', sapka: 'yok', gomlek: '#4fd1b5', ustTip: 'gomlek', yaka: '#ffffff', etek: '#245550', tayt: '#1b3f3b', pantolon: '#1b3f3b', ayakkabi: '#f4f1ea', postaCanta: '#a0703f', defter: true, rozetX: -0.1, boy: 1 },
+    { ad: 'Fırça', dal: 3, ten: '#f7d7bd', sac: '#5b3a29', sacStil: 'bob', sapka: 'bere', sapkaRenk: '#ff6f91', gomlek: '#ff6f91', ustTip: 'tisort', onluk: '#fff4e0', onlukLeke: true, pantolon: '#5a2440', ayakkabi: '#ffffff', ayakkabi2: '#ff6f91', kalem: true, rozetYok: true, boy: 0.96 },
+    { ad: 'Çevik', dal: 3, ten: '#b97d55', sac: '#2b1a12', sacStil: 'kivircikPonpon', sacBag: '#ff9a5a', sapka: 'bant', sapkaRenk: '#ff9a5a', gomlek: '#ff9a5a', ustTip: 'tisort', ustSerit: '#ffffff', pantolon: '#5c3320', altTip: 'sort', corap: '#ffffff', uzunCorap: true, ayakkabi: '#ffffff', ayakkabi2: '#ff6f91', halat: '#e9d6a8', kasKoyu: 1, rozetYok: true, boy: 1 },
+    /* Ayrıntılı iki karakter: boy/yaş oranı, gözlük, kapüşonlu, boyun kulaklığı (önden iki ayrı yuvarlak), bekleme duruşu */
+    { ad: 'Siyah', dal: 1, ozel: true, yas: 'buyuk', boy: 1.08, ten: '#f3d3b8', sac: '#3a2a20', sac2: '#4a3628', sacStil: 'kisaYana', sapka: 'yok', gozluk: '#c9a24a',
+      gomlek: '#8a8f72', ustTip: 'sweat', kapuson: '#7c8066', bagcik: '#e8dcc0', cep: true, pantolon: '#5f6a4e', altTip: 'bol', serit: '#d8cdb4', lastik: '#535c43',
+      corap: '#d9ccb0', ayakkabi: '#d9ccb0', taban: '#f4f1ea', kulaklikBoyun: '#9b7bff', rozetYok: true, durus: 'cep1', basEgik: 0.08 },
+    /* Sarı: kıyafeti Siyah'la AYNI (kullanıcı 12-13); fark yalnız saç + toka, boy/yaş oranı, gözlüksüz */
+    { ad: 'Sarı', dal: 3, ozel: true, yas: 'kucuk', boy: 0.9, ten: '#f7dcc6', sac: '#e3c27a', sac2: '#f0d79a', sacStil: 'percem', sapka: 'yok', toka: '#111116', kasKoyu: 0.62,
+      gomlek: '#8a8f72', ustTip: 'sweat', kapuson: '#7c8066', bagcik: '#e8dcc0', cep: true, pantolon: '#5f6a4e', altTip: 'bol', serit: '#d8cdb4', lastik: '#535c43',
+      corap: '#d9ccb0', ayakkabi: '#d9ccb0', taban: '#f4f1ea', kulaklikBoyun: '#9b7bff', rozetYok: true, durus: 'cep2', zipzip: 1.3, sirit: true }
   ],
 
   basariIsareti: ['flama', 'rozet', 'fener'],
