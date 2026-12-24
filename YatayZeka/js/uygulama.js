@@ -1,12 +1,12 @@
 /* YatayZeka sayfası: şifreyle giriş → sohbet (özel depodaki issue) → yanıt Actions'tan gelir (1-2 dk; canlı yazıyormuş gibi yapılmaz).
-   Aras'ın metni yalnız ÖZEL depoya (dar belirteçle) gider. Şifresiz ziyaretçi yalnız yayınlanmış üretimleri görür.
-   Protokol (yorum başlıkları): yz:mesaj / yz:ozetle / yz:yayinla (Aras) ve yz:yanit ref=<yorum no> durum=... (bot). */
+   Kullanıcının metni yalnız ÖZEL depoya (dar belirteçle) gider. Şifresiz ziyaretçi yalnız yayınlanmış üretimleri görür.
+   Protokol (yorum başlıkları): yz:mesaj / yz:ozetle / yz:yayinla (kullanıcı) ve yz:yanit ref=<yorum no> durum=... (bot). */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var BEKLE_MS = window.YZ_BEKLE_MS || 5000,ZAMAN_ASIMI_MS = 9 * 60 * 1000, YANITSIZ_MS = 30 * 60 * 1000, YUKLEME_METIN = 30000, GOVDE_MAX = 60000;
   var METIN_UZ = ['txt', 'md', 'html', 'htm', 'css', 'js', 'json', 'csv'], RESIM_UZ = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
-  var durum = { baslik: '', basliklar: {}, no: null, yorumlar: [], ekler: [], bekleyen: null, bekleBasla: 0, zamanlayici: null, mesgul: false };
+  var durum = { baslik: '', basliklar: {}, no: null, yorumlar: [], ekler: [], bekleyen: null, bekleBasla: 0, benimIstek: null, zamanlayici: null, mesgul: false };
 
   function uz(ad) { var m = /\.([A-Za-z0-9]+)$/.exec(ad); return m ? m[1].toLowerCase() : ''; }
   function el(tag, sinif, metin) { var e = document.createElement(tag); if (sinif) e.className = sinif; if (metin != null) e.textContent = metin; return e; }
@@ -92,7 +92,9 @@
     var yanitsiz = false;
     if (durum.bekleyen) {
       var ham = durum.yorumlar.filter(function (y) { return String(y.id) === String(durum.bekleyen); })[0], an = ham && Date.parse(ham.created_at);
-      if (an && Date.now() - an > YANITSIZ_MS) { durum.bekleyen = null; yanitsiz = true; }
+      // Bu sekmeden yeni gönderilende cihaz saatine değil gönderme anına bak (saati ileri cihaz)
+      var bas = durum.benimIstek === String(durum.bekleyen) ? durum.bekleBasla : an;
+      if (bas && Date.now() - bas > YANITSIZ_MS) { durum.bekleyen = null; yanitsiz = true; }
     }
     var rozet = '';
     if (sonYanit) {
@@ -125,7 +127,7 @@
     var son = durum.yorumlar.slice(-1)[0];
     var bekliyor = durum.bekleyen || (son && /^<!-- yz:yanit [^\n]*durum=buyuk\b/.test(String(son.body || '')));
     if (!bekliyor) return;
-    if (durum.bekleyen && Date.now() - durum.bekleBasla > ZAMAN_ASIMI_MS) { durumYaz('Cevap gecikti. Birkaç dakika sonra sayfayı yenile.', true); return; }
+    if (durum.bekleyen && Date.now() - durum.bekleBasla > ZAMAN_ASIMI_MS) { durumYaz('Cevap gecikti. Birkaç dakika sonra sayfayı yenile.', true); durum.zamanlayici = setTimeout(function () { yorumlariYukle().catch(function () {}); }, YANITSIZ_MS - ZAMAN_ASIMI_MS); return; }
     durum.zamanlayici = setTimeout(function () { yorumlariYukle().catch(function (e) { durumYaz(apiHata(e), true); planla(); }); }, durum.bekleyen ? BEKLE_MS : 6 * BEKLE_MS);
   }
   function sohbetleriYukle() {
@@ -177,7 +179,7 @@
     durum.mesgul = true; $('gonder').disabled = true;
     var oncesi = durum.no ? Promise.resolve() : sohbetAc();
     return oncesi.then(function () { return YzKilit.api('/issues/' + durum.no + '/comments', 'POST', { body: govde }); })
-      .then(function () { durum.bekleBasla = Date.now(); durum.mesgul = false; return sohbetleriYukle(); })
+      .then(function (y) { durum.bekleBasla = Date.now(); durum.benimIstek = String(y && y.id); durum.mesgul = false; return sohbetleriYukle(); })
       .then(yorumlariYukle)
       .catch(function (e) { durum.mesgul = false; $('gonder').disabled = false; durumYaz(apiHata(e), true); });
   }
