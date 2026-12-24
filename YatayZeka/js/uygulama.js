@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var BEKLE_MS = window.YZ_BEKLE_MS || 5000,ZAMAN_ASIMI_MS = 9 * 60 * 1000, YUKLEME_METIN = 30000, GOVDE_MAX = 60000;
+  var BEKLE_MS = window.YZ_BEKLE_MS || 5000,ZAMAN_ASIMI_MS = 9 * 60 * 1000, YANITSIZ_MS = 30 * 60 * 1000, YUKLEME_METIN = 30000, GOVDE_MAX = 60000;
   var METIN_UZ = ['txt', 'md', 'html', 'htm', 'css', 'js', 'json', 'csv'], RESIM_UZ = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
   var durum = { baslik: '', basliklar: {}, no: null, yorumlar: [], ekler: [], bekleyen: null, bekleBasla: 0, zamanlayici: null, mesgul: false };
 
@@ -88,6 +88,12 @@
     });
     // Bekleyen istek: son istek (mesaj/özetle/yayınla) için yanıt yok
     durum.bekleyen = (sonIstek && !yanitli[sonIstek.id]) ? sonIstek.id : null;
+    // Çok eski yanıtsız istek sohbeti sonsuza dek kilitlemesin (12-13'te "Yayınla" yanıtsız kaldı, Gönder kapalı kalmıştı)
+    var yanitsiz = false;
+    if (durum.bekleyen) {
+      var ham = durum.yorumlar.filter(function (y) { return String(y.id) === String(durum.bekleyen); })[0], an = ham && Date.parse(ham.created_at);
+      if (an && Date.now() - an > YANITSIZ_MS) { durum.bekleyen = null; yanitsiz = true; }
+    }
     var rozet = '';
     if (sonYanit) {
       var o = sonYanit.ozellik;
@@ -96,6 +102,7 @@
     }
     $('rozet').textContent = rozet;
     if (durum.bekleyen) durumYaz('Düşünüyor… (cevap 1-2 dakika sürebilir)');
+    else if (yanitsiz) durumYaz('Son isteğine cevap gelmedi. Yeniden deneyebilirsin.', true);
     else if (sonYanit && sonYanit.ozellik.durum === 'buyuk') durumYaz('Büyük iş: babanın onayı bekleniyor', true);
     else if (sonYanit && sonYanit.ozellik.durum === 'sinir') durumYaz('Bugünlük hakkın bitti', true);
     else durumYaz(sonYanit ? 'Hazır' : '');
