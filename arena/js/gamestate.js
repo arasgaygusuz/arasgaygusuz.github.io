@@ -115,8 +115,7 @@ class GameState {
             return false;
         }
         
-        this.questions = this.shuffleArray([...this.allQuestions])
-            .slice(0, this.questionCount);
+        this.questions = this.pickQuestions(this.questionCount);
         
         console.log(`🎯 ${this.questions.length} soru oyun için hazırlandı`);
         return true;
@@ -156,6 +155,17 @@ class GameState {
 
     getSortedPlayers() {
         return [...this.players].sort((a, b) => b.score - a.score);
+    }
+
+    // Soru havuzunda aynı soru birçok kez var: bir oyunda aynı metin iki kez gelmesin (havuz yetmezse kalanlar eklenir)
+    pickQuestions(count) {
+        const seen = new Set(), unique = [], repeats = [];
+        for (const q of this.shuffleArray([...this.allQuestions])) {
+            const key = String(q.soru || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();
+            if (seen.has(key)) repeats.push(q);
+            else { seen.add(key); unique.push(q); }
+        }
+        return this.shuffleArray(unique).concat(repeats).slice(0, count);
     }
 
     // Utility Methods

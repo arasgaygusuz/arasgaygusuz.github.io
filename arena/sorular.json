@@ -2218,7 +2218,7 @@
     "secenekler": {
       "A": "Brezilya",
       "B": "Rusya",
-      "C": "Brezilya",
+      "C": "Almanya",
       "D": "Katar"
     },
     "dogru": "B",
@@ -3729,7 +3729,7 @@
     "soru": "1982 FIFA Dünya Kupası'na ev sahipliği yapan ülke/ülkeler hangisiydi?",
     "secenekler": {
       "A": "Brezilya",
-      "B": "Brezilya",
+      "B": "Meksika",
       "C": "İsveç",
       "D": "İspanya"
     },
@@ -4181,7 +4181,7 @@
       "A": "4",
       "B": "7",
       "C": "5",
-      "D": "6"
+      "D": "8"
     },
     "dogru": "D",
     "kategoriler": {
@@ -5569,7 +5569,7 @@
       "C": "1",
       "D": "2"
     },
-    "dogru": "C",
+    "dogru": "D",
     "kategoriler": {
       "yil": null,
       "ulke": "İspanya",

@@ -297,7 +297,7 @@ async function startOnlineGame() {
             currentQuestion: 0,
             currentPlayer: 0,
             questionCount: questionCount,
-            questions: gameState.shuffleArray([...gameState.allQuestions]).slice(0, questionCount),
+            questions: gameState.pickQuestions(questionCount),
             players: players,
             startedAt: firebase.database.ServerValue.TIMESTAMP
         };
