@@ -124,3 +124,6 @@ html body .ma-dokunmatik .rh{top:auto;bottom:calc(150px + var(--rh-alt,0px) + en
 .rh-altyazisiz .rh-yazi,.rh-altyazisiz .rh-ad{display:none}
 .rh .rh-menu{position:fixed;max-height:calc(100dvh - 16px);overflow:auto;z-index:1400}
 @media (max-width:600px){.rh{left:8px;right:auto}}
+/* Telefonda balon yürüme alanının üstüne gelir: dokunuş alttaki çubuğa geçsin, balondaki düğmeler basılır kalsın */
+.ma-dokunmatik .rh .rh-balon{pointer-events:none}
+.ma-dokunmatik .rh .rh-balon button{pointer-events:auto}

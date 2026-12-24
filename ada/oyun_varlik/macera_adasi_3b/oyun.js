@@ -1476,7 +1476,7 @@ function yonetIsinla(x, z) {
     if (ev.alpha == null || ev.beta == null || ev.gamma == null) return;
     gGeldi++;
     const h = yonDerece(ev.alpha, ev.beta, ev.gamma);
-    if (GYRO && !SABIT && gAlfa != null) { let d = h - gAlfa; if (d > 180) d -= 360; if (d < -180) d += 360; kamera.yaw += d * Math.PI / 180; kamera.bosta = 0; }
+    if (GYRO && !SABIT && gAlfa != null) { let d = h - gAlfa; if (d > 180) d -= 360; if (d < -180) d += 360; kamera.yaw -= d * Math.PI / 180; kamera.bosta = 0; }
     gAlfa = h;
   };
   const gBaslat = () => {

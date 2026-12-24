@@ -64,7 +64,7 @@
   function cikis() { depoYaz(ANAHTAR, null); }
 
   /* GitHub istekleri: yalnız kilit açıkken; belirteç yalnız istek deposuna ve yalnız Issues yazma için.
-     İstekler (Aras'ın metni) ÖZEL istek deposunda açılır; adı sinirlar.json "istek_deposu" alanındadır (tek kaynak). */
+     İstekler (geliştiricinin metni) ÖZEL istek deposunda açılır; adı sinirlar.json "istek_deposu" alanındadır (tek kaynak). */
   /* Kök klasör adı koda gömülü değil: yol bu betiğin konumundan (…/<klasör>/js/kilit.js) türetilir. */
   var SINIR_YOLU = (function () { var c = document.currentScript; try { return new URL('../.runner/sinirlar.json', c && c.src ? c.src : location.href).pathname; } catch (e) { return '../.runner/sinirlar.json'; } })();
   var istekDepoSoz = null;
