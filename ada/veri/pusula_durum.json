@@ -1,8 +1,8 @@
 {
   "sema": 1,
-  "durum": "plan",
-  "mesaj": "Plan hazırlanıyor.",
+  "durum": "buyuk_onay",
+  "mesaj": "Büyük iş: babanın onayı bekleniyor",
   "talep_id": "2",
-  "kalan_gunluk": 4,
-  "guncellendi": "2026-12-24T21:43:40.599Z"
+  "kalan_gunluk": null,
+  "guncellendi": "2026-12-24T21:44:13.569Z"
 }
