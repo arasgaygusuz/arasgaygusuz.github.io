@@ -10,15 +10,16 @@ a{display:block;border-radius:16px;background:#fff;color:#1d4a86;border-bottom:4
 a:active{transform:translateY(2px);border-bottom-width:2px}
 a small{display:block;font-weight:400;font-size:.75em;color:#52606d}
 a.ilk{background:#2563b0;border-color:#184679;color:#fff}a.ilk small{color:#dcebf8}
+#d{display:grid;grid-template-columns:1fr 1fr;gap:10px}#d a:first-child{grid-column:1/-1}
 .plan{font-size:.85em;background:#fff;border-radius:14px;padding:8px 12px}
-@media (max-height:430px){main{gap:6px}a{padding:5px}h1{font-size:1.3em}}
+@media (max-height:460px){main{max-width:760px;gap:6px}a{padding:6px}h1{font-size:1.3em}#d{grid-template-columns:repeat(4,1fr);gap:6px}#d a:first-child{grid-column:auto}.plan{display:none}}
 </style></head><body><main>
 <h1>📚 Yazılı Hazırlık</h1><p>1. Dönem 2. Yazılı · Hangi ders?</p>
-<nav id="d" style="display:contents"></nav>
+<nav id="d"></nav>
 <p class="plan">⏱ 20 dakika çalış · 🧃 5 dakika dinlen<br>Önce konu, sonra soru.</p>
 </main><script src="ses.js"></script><script>
 const bugun=new Date();bugun.setHours(0,0,0,0);
-const l=[["mat","➗ Matematik",new Date(2027,0,4),"4 Ocak"],["din","🕌 Din Kültürü",new Date(2027,0,6),"6 Ocak"],["ing","🔤 İngilizce",new Date(2027,0,11),"11 Ocak"]];
-const ilk=l.find(x=>x[2]>=bugun);
-d.innerHTML=l.map(x=>{const g=Math.round((x[2]-bugun)/864e5);return `<a class="${x===ilk?"ilk":""}" href="${x[0]}/">${x[1]}<small>Sınav ${x[3]}${g>0?` · ${g} gün kaldı`:g===0?" · BUGÜN":""}</small></a>`}).join("");
+const l=[["mat","➗ Matematik",4],["din","🕌 Din",6],["fen","🔬 Fen",7],["tur","📖 Türkçe",8],["ing","🔤 İngilizce",11],["sos","🗺️ Sosyal",12],["bil","💻 Bilişim",0]];
+const tarih=g=>new Date(2027,0,g),ilk=l.find(x=>x[2]&&tarih(x[2])>=bugun);
+d.innerHTML=l.map(x=>{const g=Math.round((tarih(x[2])-bugun)/864e5);return `<a class="${x===ilk?"ilk":""}" href="${x[0]}/">${x[1]}<small>${x[2]?`${x[2]} Ocak${g>0?` · ${g} gün`:g===0?" · BUGÜN":""}`:"ek ders"}</small></a>`}).join("");
 </script></body></html>

@@ -38,3 +38,5 @@ pre{font:1.2em/1.25 ui-monospace,Menlo,monospace;text-align:left}
 .liste{display:grid;grid-template-columns:auto 1fr;gap:.6vh 10px;text-align:left;align-items:center}
 
 .harita{grid-auto-rows:minmax(0,1fr)}.harita button{overflow:hidden}@media (orientation:portrait){.harita button{font-size:.82em}.harita button span:first-child{font-size:1.2em}}
+#yazi{font:inherit;width:100%;border:2px solid #b7c8de;border-radius:12px;padding:6px 10px;resize:none;margin-bottom:6px}
+@media (max-height:430px){#yazi{height:22vh}}

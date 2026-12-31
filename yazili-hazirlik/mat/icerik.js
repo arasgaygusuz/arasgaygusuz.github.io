@@ -20,7 +20,7 @@ const SEVIYE=[
  A(`<p>Yazarken: ilk paketten sonra her pakette <u>3 rakam</u> olur.</p><p>Boş yere <u>0</u> koyarız.</p><p>yedi milyon beş bin sekiz</p>${boluk(7005008)}`),
  N(`<p class="big">dokuz milyon otuz bin yedi</p><p>Rakamlarla yaz.</p>`,9030007,"Boş yerleri 0 ile doldurdun.","Üç paket çiz: milyon | bin | birler. Her pakete 3 rakam.",{9307:"Paketlerde boş yerlere 0 koymayı unuttun.",930007:"Binler paketi 3 rakam olmalı: 030."}),
 ]},
-{id:"coz",ad:"Çözümleme ve sıralama",sim:"🧩",kart:[
+{id:"coz",ad:"Sıralama",sim:"🧩",kart:[
  A(`<p><u>Çözümlemek</u> = sayıyı parçalarına ayırmak.</p>${buyuk("3 405")}<p>= 3×1000 + 4×100 + 5×1</p><p>0 olan basamak yazılmaz.</p>`),
  N(`<p>Parçaları birleştir:</p><p class="big">5×10 000 + 2×100 + 7×1</p>`,50207,"Olmayan basamaklara 0 koydun.","Basamakları çiz: on binlik, binlik, yüzlük, onluk, birlik. Boş olana 0.",{527:"Binlik ve onluk yok ama yerleri boş kalmaz: 0 yaz."}),
  A(`<p>Hangisi büyük?</p><p>1) Basamağı <u>çok</u> olan büyük.</p><p>2) Eşitse <u>soldan</u> ilk farklı rakama bak.</p>${buyuk("123 511 &gt; 123 456")}`),
@@ -129,6 +129,15 @@ const SEVIYE=[
  N(`<p><b>5.</b> İlk gün 58 soru çözülüyor. Her gün bir öncekinden <u>16 fazla</u>.</p><p class="big">İlk 3 günde toplam?</p>`,222,"58 + 74 + 90","Her günü ayrı yaz, sonra topla.",{90:"Bu yalnız 3. gün.",106:"Üç günü ayrı ayrı bul."}),
  A(`<p>Kartlardan <u>en büyük</u> sayı: her basamağa o basamağın <u>büyük</u> kartını koy.</p>`),
  N(`<p><b>6.</b> Kartlar:<br>3×100 000 veya 7×100 000<br>2×10 000 · 4×1 000 veya 9×1 000<br>5×100 · 1×10 veya 8×10 · 6×1</p><p>En büyük altı basamaklı sayı?</p>`,729586,"Her basamakta büyük kart: 7,2,9,5,8,6.","Basamak basamak büyük olanı seç.",{324516:"Bu en küçüğü."}),
+]},
+{id:"ger",ad:"Gerekçesini yaz",sim:"✍️",kart:[
+ A(`<p>Yazılıda “<u>açıklayınız</u>” derse:</p><p>1) Cevabı söyle<br>2) “<u>Çünkü</u> …” diye nedeni yaz</p>`),
+ Y("Açık bir çizim (uçları birleşmemiş) neden çokgen değildir?","Çünkü kapalı bir şekil değildir.",[[["kapalı","kapanm","birleşm","açık"],"Şeklin uçları ne durumda?"]]),
+ Y("Bir açısı 90° olan eşkenar üçgen neden çizilemez?","Çünkü eşkenar üçgenin her açısı 60 derecedir.",[[["60"],"Eşkenar üçgende her açı kaç derece?"]]),
+ A(`${cember}<p>Üçgen sorusunda sebep hep <u>yarıçap</u>.</p>`),
+ Y("Birbirinin merkezinden geçen iki eş çemberde KLM üçgeni neden eşkenardır?","Çünkü üç kenar da yarıçaptır ve eşittir.",[[["yarıçap","yarı çap"],"Kenarlar çemberin nesi?"],[["eşit","aynı"],"Bu kenarların uzunlukları nasıl?"]]),
+ Y("Dikdörtgen neden düzgün çokgen değildir?","Çünkü bütün kenar uzunlukları eşit değildir.",[[["kenar"],"Kenarlarına bak."],[["eşit değil","farklı","aynı değil"],"Kenarlar birbirine eşit mi?"]]),
+ Y("26 öğrenci 8 kişilik arabalarla giderken neden 3 değil 4 araba gerekir?","Çünkü 3 arabaya 24 kişi sığar, 2 öğrenci açıkta kalır.",[[["24","2 ","iki","kalan","açıkta","artar","sığma"],"3 arabaya kaç kişi sığar, kaç kişi kalır?"]]),
 ]},
 /* ───── PROVALAR: her soruda önce mantık, sonra küçük ısınma, sonra yazılı sorusu ───── */
 {id:"p1",ad:"Yazılı provası 1",sim:"📝",kart:[

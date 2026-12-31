@@ -1,0 +1,48 @@
+const SEVIYE=[
+{id:"ay",ad:"Ay'ın özellikleri",sim:"🌙",kart:[
+ M("Ay",["Dünya'nın doğal <u>uydusu</u>.","Kendi ışığı yok; Güneş ışığını yansıtır.","Yüzeyinde kraterler var."]),
+ Q("Ay neden parlak görünür?","Güneş ışığını yansıtır","Kendi ışığını üretir","Ay ışık kaynağı değildir.","Dünya onu yakar","Işık Güneş'ten gelir.","Ayna gibi yansıtır."),
+ M("Dönüş",["Kendi etrafında döner.","Dünya'nın etrafında dolanır.","İkisi yaklaşık <u>27 gün</u> sürer.","Bu yüzden hep <u>aynı yüzünü</u> görürüz."]),
+ Q("Dünya'dan Ay'ın neden hep aynı yüzü görünür?","Dönme ve dolanma süreleri eşit","Ay hiç dönmez","Ay döner.","Arka yüzü yoktur","Her kürenin arka yüzü vardır.","Süreler eşit."),
+]},
+{id:"evre",ad:"Ay'ın evreleri",sim:"🌓",kart:[
+ M("Ana evreler",["🌑 Yeni ay → 🌓 İlk dördün","🌕 Dolunay → 🌗 Son dördün","Aralarda: hilal ve şişkin ay"]),
+ N(`<p class="big">Kaç <u>ana</u> evre var?</p>`,4,"Yeni ay, ilk dördün, dolunay, son dördün.","Hilal ara evredir.",{8:"Sekiz, ara evrelerle birlikte."}),
+ Q("Yeni aydan sonraki ilk ana evre?","İlk dördün","Dolunay","Arada bir ana evre daha var.","Son dördün","O dolunaydan sonra.","Yeni ay → ilk dördün."),
+ Q("Ay'ın tam yuvarlak göründüğü evre?","Dolunay","Hilal","Hilal ince yay.","Yeni ay","Yeni ayda göremeyiz.","Dolunay."),
+ M("Süre",["Evreler yaklaşık <u>29 günde</u> bir tekrarlar."]),
+]},
+{id:"model",ad:"Güneş, Dünya, Ay",sim:"☀️",kart:[
+ M("Büyüklük",["<u>Güneş</u> > <u>Dünya</u> > <u>Ay</u>","Güneş yıldız, Dünya gezegen, Ay uydu."]),
+ Q("Hangisi en küçük?","Ay","Dünya","Ay Dünya'dan küçüktür.","Güneş","Güneş en büyüğü.","Ay."),
+ M("Hareket",["Ay, Dünya'nın çevresinde dolanır.","Dünya, Güneş'in çevresinde dolanır."]),
+ Q("Güneş, Dünya, Ay modelinde Ay neyin çevresinde dolanır?","Dünya'nın","Güneş'in yalnız","Ay önce Dünya'nın uydusudur.","Mars'ın","Mars'ın kendi uyduları var.","Dünya."),
+]},
+{id:"kuvvet",ad:"Kuvvet, kütle, ağırlık",sim:"⚖️",kart:[
+ M("Kuvvet",["İtme veya çekme.","<u>Dinamometre</u> ile ölçülür.","Birimi <u>newton</u> (N)."]),
+ Q("Kuvvet neyle ölçülür?","Dinamometre","Termometre","O sıcaklık ölçer.","Cetvel","O uzunluk ölçer.","Dinamometre."),
+ M("Kütle",["Madde miktarı. Birimi <u>kg</u>.","<u>Eşit kollu terazi</u> ile ölçülür.","Yere göre <u>değişmez</u>."]),
+ M("Ağırlık",["Gezegenin çekim kuvveti. Birimi <u>N</u>.","<u>Dinamometre</u> ile ölçülür.","Yere göre <u>değişir</u>."]),
+ Q("Astronot Ay'a gidince ne olur?","Ağırlığı azalır, kütlesi aynı","Kütlesi azalır","Madde miktarı değişmez.","İkisi de aynı kalır","Ay'ın çekimi daha az.","Çekim az → ağırlık az."),
+ Q("Ağırlığın birimi?","newton","kilogram","O kütlenin birimi.","metre","O uzunluk.","Ağırlık bir kuvvet."),
+ Y("Kütle ile ağırlık arasındaki bir farkı yaz.","Kütle her yerde aynıdır, ağırlık bulunduğu yere göre değişir.",[[["değiş","aynı","newton","kg","kilogram","terazi","dinamometre"],"Biri yere göre değişir; hangisi?"]]),
+]},
+{id:"surtunme",ad:"Sürtünme kuvveti",sim:"🛷",kart:[
+ M("Sürtünme",["Temas eden yüzeyler arasında oluşur.","Harekete <u>zıt yönde</u>dir."]),
+ Q("Sağa itilen kutuda sürtünme ne yöne?","Sola","Sağa","Sürtünme harekete karşıdır.","Yukarı","Yüzey boyunca etki eder.","Zıt yön."),
+ M("Artar / azalır",["Pürüzlü yüzey → <u>çok</u> sürtünme","Kaygan, yağlı yüzey → <u>az</u>","Ağır cisim → daha çok"]),
+ Q("Karda araca zincir neden takılır?","Sürtünmeyi artırmak için","Sürtünmeyi azaltmak için","Azalırsa araç kayar.","Aracı hafifletmek için","Zincir ağırlığı azaltmaz.","Tutunma artar."),
+ Q("Kapı menteşesini yağlamak ne yapar?","Sürtünmeyi azaltır","Sürtünmeyi artırır","Yağ kayganlaştırır.","Kuvveti yok eder","Kuvvet yok olmaz.","Kaygan → az."),
+ M("Hava ve su",["Hava ve su da harekete karşı koyar:","<u>hava direnci</u>, <u>su direnci</u>."]),
+ Y("Paraşüt neden yavaş iner? Açıkla.","Çünkü hava direnci harekete zıt yönde etki eder.",[[["hava"],"Paraşütü ne frenliyor?"]]),
+]},
+{id:"hucre",ad:"Hücre",sim:"🔬",kart:[
+ M("Hücre",["Canlının en küçük yapı birimi.","Üç temel kısım: <u>zar</u>, <u>sitoplazma</u>, <u>çekirdek</u>."]),
+ Q("Hücreyi yöneten kısım?","Çekirdek","Hücre zarı","Zar giren çıkanı denetler.","Sitoplazma","Sitoplazma organellerin bulunduğu sıvı.","Çekirdek yönetir."),
+ M("Bitki ve hayvan",["Bitki hücresinde fazladan:","<u>hücre duvarı</u> ve <u>kloroplast</u>."]),
+ Q("Yalnız bitki hücresinde olan?","Kloroplast","Çekirdek","İkisinde de var.","Hücre zarı","İkisinde de var.","Besin üretir."),
+ M("Büyüyen sıra",["Hücre → doku → organ → sistem → organizma"]),
+ Q("Benzer hücreler birleşince ne oluşur?","Doku","Organ","Organ dokulardan oluşur.","Sistem","Sistem organlardan.","hücre → doku"),
+ Q("Kalp nedir?","Organ","Doku","Kalp farklı dokulardan oluşur.","Sistem","Kalp dolaşım sisteminin parçası.","Kalp bir organ."),
+]},
+];

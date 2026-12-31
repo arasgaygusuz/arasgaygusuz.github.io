@@ -1,5 +1,3 @@
-const M=(baslik,satirlar)=>A(`<p class="big">${baslik}</p>${satirlar.map(x=>`<p>${x}</p>`).join("")}`);
-const Q=(soru,dogru,y1,n1,y2,n2,iyi)=>S(`<p class="big">${soru}</p>`,dogru,[[y1,n1],[y2,n2]],iyi);
 const SEVIYE=[
 {id:"tevhit",ad:"Evrendeki düzen ve tevhit",sim:"🌍",kart:[
  M("Etrafına bak 🌍",["Gece gündüz sırayla gelir.","Bal peteği düzgün altıgendir.","Her şeyde bir <u>düzen</u> var."]),

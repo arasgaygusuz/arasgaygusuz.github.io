@@ -12,14 +12,14 @@ function durum(s){
   if(z&&(K.uzak[s.id]||0)>=s.kart.length)return ["yarim",`🔁 Tekrar: ${z} soru`,100];
   const yer=s.oyun?(K.bolme?K.bolme.enUzak:0):K.uzak[s.id]||0,n=s.oyun?32:s.kart.length;
   if(yer||K.son===s.id&&s.oyun&&K.bolme)return ["yarim",`⏳ Yarım · %${Math.round(100*yer/n)}`,100*yer/n];
-  return ["yeni","Başlanmadı",0];
+  return ["yeni",SEVIYE.length>14?"":"Başlanmadı",0];
 }
 function harita(){
   sv=null;document.onkeydown=null;$("#u").classList.add("haritada");
   const biten=SEVIYE.filter(s=>K.bitti[s.id]).length;
   $("#bas").innerHTML=`<b>${DERS.ad} · ${biten} / ${SEVIYE.length} bitti</b><div id="cubuk"><i style="width:${100*biten/SEVIYE.length}%"></i></div>`;
   $("#geri").disabled=$("#ileri").disabled=true;
-  $("#kart").innerHTML=`<div class="harita">${SEVIYE.map((s,i)=>{const [d,yazi,yuzde]=durum(s);return `<button data-i="${i}" class="${d} ${K.son===s.id?"simdi":""}" style="--p:${yuzde}%"><span>${s.sim}</span><span>${i+1}. ${s.ad}<small>${K.son===s.id&&d!=="bitti"?(d==="yarim"?`👉 Burada · %${Math.round(yuzde)}`:"👉 Buradasın"):yazi}</small></span></button>`}).join("")}</div>`;
+  $("#kart").innerHTML=`<div class="harita">${SEVIYE.map((s,i)=>{const [d,yazi,yuzde]=durum(s);return `<button data-i="${i}" class="${d} ${K.son===s.id?"simdi":""}" style="--p:${yuzde}%"><span>${s.sim}</span><span>${i+1}. ${s.ad}<small>${K.son===s.id&&d!=="bitti"?(d==="yarim"?`👉 %${Math.round(yuzde)}`:"👉 Buradasın"):yazi}</small></span></button>`}).join("")}</div>`;
   $("#kart").querySelectorAll("button").forEach(b=>b.onclick=()=>{ses("tik");ac(SEVIYE[+b.dataset.i])});
   $("#kontrol").innerHTML=K.son?`<button class="ana">▶ Kaldığım yerden devam</button>`:`<button class="ana">▶ Başla</button>`;
   $("#kontrol button").onclick=()=>{ses("tik");ac(SEVIYE.find(s=>s.id===K.son)||SEVIYE[0])};
@@ -42,6 +42,7 @@ function sifre(c){
 }
 function coz(c){
   const adim=c.coz||(c.t==="s"?[...c.yanlis.map(x=>`<b>${x[0]}</b> olmaz: ${x[1]}`),c.iyi,`Doğru cevap: <b>${c.dogru}</b>`]
+                              :c.t==="y"?[c.anahtar.map(a=>a[1]).join("<br>"),`Örnek cevap: <b>${c.ornek}</b>`,"Şimdi kendi cümlenle yaz."]
                               :[c.ipucu,c.iyi,`Cevap: <b>${f(c.cevap)}</b>`]);
   const kart=$("#kart"),k=$("#kontrol");let i=0;
   kart.innerHTML=c.soru+`<div class="adim"></div>`;
@@ -89,6 +90,12 @@ function goster(){
     const l=[[c.dogru,null],...c.yanlis].sort(()=>Math.random()-.5);
     k.innerHTML=`<div class="sec">${l.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</div>`;
     k.querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=l[b.dataset.i];if(x[1]===null)return dogru();ses("yanlis");b.disabled=true;not(x[1])});
+    return;
+  }
+  if(c.t==="y"){
+    k.innerHTML=`<textarea id="yazi" rows="3" placeholder="Cevabını yaz…" autocomplete="off"></textarea><button class="ana">Kontrol et</button>`;
+    k.lastChild.onclick=()=>{const v=$("#yazi").value.trim();if(v.length<8){ses("yanlis");const e=$("#nb");e.className="";e.textContent="Bir cümle yaz.";return}
+      const e=eksik(c,v);if(!e.length){$("#yazi").blur();c.iyi=`Örnek cevap: ${c.ornek}`;return dogru()}ses("yanlis");not("Eksik var: "+e[0])};
     return;
   }
   let v="",yanlis=0;

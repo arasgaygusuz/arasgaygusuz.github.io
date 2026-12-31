@@ -1,6 +1,5 @@
 // L: kelime kartı (dokununca okunur) · Q: seçmeli
 const L=(baslik,liste)=>A(`<p class="big">${baslik}</p><div class="liste">${liste.map(([e,t])=>`<button class="soyle" data-say="${e}">🔊 ${e}</button><span>${t}</span>`).join("")}</div>`);
-const Q=(soru,dogru,y1,n1,y2,n2,iyi)=>S(`<p class="big">${soru}</p>`,dogru,[[y1,n1],[y2,n2]],iyi);
 const SEVIYE=[
 {id:"hello",ad:"Tanışma",sim:"👋",kart:[
  L("Selamlaşma",[["Hello","Merhaba"],["What's your name?","Adın ne?"],["My name is Aras.","Benim adım Aras."],["How old are you?","Kaç yaşındasın?"],["I am eleven.","On bir yaşındayım."]]),
@@ -51,6 +50,27 @@ const SEVIYE=[
  L("Her day",[["I get up.","Kalkarım."],["I have breakfast.","Kahvaltı yaparım."],["I go to school.","Okula giderim."],["I do my homework.","Ödevimi yaparım."],["I go to bed.","Yatarım."]]),
  Q("Sabah ilk hangisi?","I get up.","I go to bed.","Bu yatmak.","I do my homework.","Ödev okuldan sonra.","get up = kalkmak"),
  Q("“Kahvaltı yaparım.”","I have breakfast.","I go to school.","Bu okula gitmek.","I get up.","Bu kalkmak.","breakfast = kahvaltı"),
+]},
+{id:"saat",ad:"Saat ve ders programı",sim:"🕒",kart:[
+ L("What time is it?",[["It's three o'clock.","Saat üç."],["half past three","üç buçuk"],["quarter past three","üçü çeyrek geçiyor"],["quarter to four","dörde çeyrek var"]]),
+ Q("half past two","02.30","02.15","çeyrek = quarter.","01.30","past: geçiyor.","half = yarım"),
+ Q("quarter to five","04.45","05.15","to = var, past = geçiyor.","05.45","Beşe var: henüz beş olmadı.","beşe 15 var"),
+ L("When?",[["at nine o'clock","saat dokuzda"],["on Monday","pazartesi günü"],["in the morning","sabahleyin"]]),
+ Q("___ Friday","on","at","at saat için.","in","in: in the morning.","gün → on"),
+]},
+{id:"zamir",ad:"me, him, her, them",sim:"🙋",kart:[
+ L("Kime?",[["Help me.","Bana yardım et."],["Listen to him.","Onu dinle. (erkek)"],["Look at her.","Ona bak. (kız)"],["Call them.","Onları ara."],["Join us.","Bize katıl."]]),
+ Q("Ali is my friend. I like ___.","him","her","her kız için.","them","Ali tek kişi.","erkek → him"),
+ Q("These are my books. I like ___.","them","him","Kitaplar çok.","me","me = beni.","çoğul → them"),
+]},
+{id:"gorunus",ad:"Görünüş, kıyafet, sıklık",sim:"🧑",kart:[
+ L("Body",[["head","baş"],["hair","saç"],["eyes","gözler"],["tall","uzun boylu"],["short","kısa"]]),
+ L("Sahip olmak",[["I have got brown eyes.","Kahverengi gözlerim var."],["She has got long hair.","Uzun saçı var."],["He is tall.","O uzun boylu."]]),
+ Q("She ___ got long hair.","has","have","have: I, you, we, they.","is","got ile is olmaz.","She → has"),
+ Q("He ___ tall.","is","has","Boy için be kullanılır.","have","He ile have olmaz.","He is tall"),
+ L("Clothes and how often",[["jeans","kot pantolon"],["T-shirt","tişört"],["My book","benim kitabım"],["His bag","onun çantası (erkek)"],["always","her zaman"],["never","asla"]]),
+ Q("“Onun (kız) çantası”","her bag","his bag","his erkek için.","she bag","she sahiplik göstermez.","her = onun"),
+ Q("How often do you read?","I always read.","I am reading a book.","Sıklık soruluyor.","I read in the library.","Yer değil sıklık.","how often = ne sıklıkla"),
 ]},
 {id:"iprova",ad:"Yazılı provası",sim:"🏆",kart:[
  A(`<p class="big">Metni oku</p><p>“Hi! I'm Ece. I'm from Türkiye. I'm eleven. My favourite lesson is Science. There is a big library in my school.”</p>`),
