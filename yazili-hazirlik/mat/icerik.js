@@ -1,0 +1,162 @@
+// A: anlatım kartı · S: seçmeli (her yanlışın nedeni) · N: sayı yazmalı
+const A=(html)=>({t:"a",html});
+const S=(soru,dogru,yanlis,iyi)=>({t:"s",soru,dogru,yanlis,iyi});   // yanlis: [[seçenek, neden], ...]
+const N=(soru,cevap,iyi,ipucu,hata={})=>({t:"n",soru,cevap,iyi,ipucu,hata});
+const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+const buyuk=x=>`<p class="cok">${x}</p>`;
+const boluk=(n,adlar)=>{const g=f(n).split("\u00a0"),ad=["milyarlar","milyonlar","binler","birler"].slice(-g.length),r=["#7a3fb5","#b3361b","#1f7a3d","#1d4a86"].slice(-g.length);
+ return `<div class="boluk">${g.map((x,i)=>`<span style="color:${r[i]}"><b>${x}</b>${adlar===false?"":`<small>${ad[i]}</small>`}</span>`).join("")}</div>`};
+const dik=(a,b)=>`<svg class="ciz" viewBox="0 0 220 120"><rect x="30" y="15" width="150" height="75" fill="#e3edfb" stroke="#2563b0" stroke-width="3"/><text x="105" y="112" text-anchor="middle">${a}</text><text x="186" y="57">${b}</text></svg>`;
+const izgara=(e,b)=>{let h="";for(let i=0;i<b;i++)for(let j=0;j<e;j++)h+=`<rect x="${j*24}" y="${i*24}" width="22" height="22" rx="3" fill="#ffd977"/>`;return `<svg class="ciz" viewBox="0 0 ${e*24} ${b*24}">${h}</svg>`};
+const xaci=(u,sag,alt)=>`<svg class="ciz" viewBox="0 0 220 130"><path d="M50 10L170 120M170 10L50 120" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><text x="110" y="35" text-anchor="middle">${u}</text><text x="150" y="70">${sag}</text><text x="110" y="112" text-anchor="middle">${alt}</text></svg>`;
+const cember=`<svg class="ciz" viewBox="0 0 220 130"><g fill="none" stroke="#1d4a86" stroke-width="2"><circle cx="85" cy="65" r="55"/><circle cx="140" cy="65" r="55"/></g><path d="M85 65L140 65L112.5 17.4Z" fill="#ffd97788" stroke="#c2410c" stroke-width="2"/><text x="70" y="70">K</text><text x="146" y="70">L</text><text x="112" y="12" text-anchor="middle">M</text></svg>`;
+const kosegen=`<svg class="ciz" viewBox="0 0 220 110"><rect x="35" y="10" width="150" height="90" fill="#d9f2e2" stroke="#1f7a3d" stroke-width="3"/><path d="M35 100L185 10" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/></svg>`;
+const EH=(soru,dogru,neden,iyi)=>S(soru,dogru,[[dogru==="Evet"?"Hayır":"Evet",neden]],iyi);
+
+const SEVIYE=[
+{id:"sayi",ad:"Büyük sayılar",sim:"🔢",kart:[
+ A(`<p>Büyük sayıyı sağdan <u>üçer üçer</u> ayırırız.</p>${boluk(45012368)}<p>Her pakete <u>bölük</u> denir.</p>`),
+ A(`<p>Okurken: paketi oku, adını söyle.</p>${boluk(45012368)}<p>kırk beş <u>milyon</u>, on iki <u>bin</u>, üç yüz altmış sekiz</p><p>(“birler” denmez)</p>`),
+ S(`${boluk(23506004,false)}<p>Bu sayının <u>binler bölüğü</u> hangisi?</p>`,"506",[["23","23, soldaki paket: milyonlar."],["004","004, en sağdaki paket: birler."]],"Ortadaki paket binler."),
+ A(`<p><u>Bölük</u> = 3 rakamlık paket.</p><p><u>Basamak</u> = tek rakamın yeri.</p>${buyuk("42 503 168")}<p>Milyonlar <u>bölüğü</u>: 42<br>Milyonlar <u>basamağı</u>: 2</p>`),
+ N(`${buyuk("67 318 205")}<p>Milyonlar <u>basamağında</u> hangi rakam var?</p>`,7,"Milyonlar paketinin en sağdaki rakamı.","Milyonlar paketini bul, onun en sağdaki rakamına bak.",{67:"67 milyonlar bölüğü. Basamak tek bir rakamdır.",6:"6, on milyonlar basamağında."}),
+ A(`<p>Bir rakamın <u>basamak değeri</u> = rakam × bulunduğu yer.</p>${buyuk("42 503 168")}<p>Milyonlar basamağındaki 2'nin değeri <u>2 000 000</u></p>`),
+ N(`${buyuk("58 160 000")}<p>8 rakamının basamak değeri kaç?</p>`,8000000,"8 × 1 000 000","8 hangi basamakta? O basamakla çarp.",{8:"8 rakamın kendisi. Yerine göre değeri daha büyük.",800000:"Bir sıfır eksik: 8, milyonlar basamağında."}),
+ A(`<p>Yazarken: ilk paketten sonra her pakette <u>3 rakam</u> olur.</p><p>Boş yere <u>0</u> koyarız.</p><p>yedi milyon beş bin sekiz</p>${boluk(7005008)}`),
+ N(`<p class="big">dokuz milyon otuz bin yedi</p><p>Rakamlarla yaz.</p>`,9030007,"Boş yerleri 0 ile doldurdun.","Üç paket çiz: milyon | bin | birler. Her pakete 3 rakam.",{9307:"Paketlerde boş yerlere 0 koymayı unuttun.",930007:"Binler paketi 3 rakam olmalı: 030."}),
+]},
+{id:"coz",ad:"Çözümleme ve sıralama",sim:"🧩",kart:[
+ A(`<p><u>Çözümlemek</u> = sayıyı parçalarına ayırmak.</p>${buyuk("3 405")}<p>= 3×1000 + 4×100 + 5×1</p><p>0 olan basamak yazılmaz.</p>`),
+ N(`<p>Parçaları birleştir:</p><p class="big">5×10 000 + 2×100 + 7×1</p>`,50207,"Olmayan basamaklara 0 koydun.","Basamakları çiz: on binlik, binlik, yüzlük, onluk, birlik. Boş olana 0.",{527:"Binlik ve onluk yok ama yerleri boş kalmaz: 0 yaz."}),
+ A(`<p>Hangisi büyük?</p><p>1) Basamağı <u>çok</u> olan büyük.</p><p>2) Eşitse <u>soldan</u> ilk farklı rakama bak.</p>${buyuk("123 511 &gt; 123 456")}`),
+ S(`<p>Hangisi en büyük?</p>`,"102 400 000",[["99 950 000","9 ile başlıyor ama 8 basamaklı. Önce basamak say."],["98 999 999","O da 8 basamaklı. Daha uzun bir sayı var."]],"9 basamaklı sayı kazanır."),
+ S(`<p>Hangisi büyük?</p>`,"45 812",[["45 798","Soldan bak: 4=4, 5=5, sonra 8 ile 7."]],"İlk farklı rakamda 8 > 7."),
+]},
+{id:"topcik",ad:"Toplama ve çıkarma",sim:"➕",kart:[
+ A(`<p>Alt alta yaz: <u>birler birlerin altına</u>.</p><p>Sağdan başla.</p><p>10 olunca <u>elde 1</u> sola gider.</p><pre>   47\n+  38\n─────\n   85</pre>`),
+ N(`<p class="big">376 + 248 = ?</p>`,624,"Eldeleri taşıdın.","Sağdan başla: 6+8 kaç? Eldeyi unutma.",{514:"Eldeleri eklemeyi unuttun.",614:"Bir elde eksik kalmış."}),
+ A(`<p>Çıkarmada üstteki rakam küçükse soldan <u>1 onluk</u> alırız.</p><pre>   52\n−  27\n─────\n   25</pre><p>2'den 7 çıkmaz → 12 − 7 = 5, 5 yerine 4 kalır.</p>`),
+ N(`<p class="big">634 − 258 = ?</p>`,376,"Onluk bozmayı yaptın.","4'ten 8 çıkmaz. Soldan onluk al.",{424:"Küçükten büyüğü ters çıkardın. Üstten alt çıkar, onluk boz."}),
+ S(`<p>“Geçen yıl 900, bu yıl 650 ağaç dikildi. Kaç <u>daha az</u>?”</p><p>Hangi işlem?</p>`,"Çıkarma",[["Toplama","Toplarsan ikisinin toplamını bulursun, farkı değil."],["Bölme","Eşit paylaştırma yok burada."]],"“Kaç fazla, kaç az” = fark = çıkarma."),
+]},
+{id:"carp",ad:"Çarpma",sim:"✖️",kart:[
+ A(`<p><u>Çarpma</u> = aynı sayıyı tekrar tekrar toplamak.</p>${buyuk("4 × 25")}<p>25 + 25 + 25 + 25 = 100</p>`),
+ A(`<p>İki basamakla çarparken parçala:</p>${buyuk("34 × 12")}<p>34 × 2 = 68<br>34 × 10 = 340<br>Topla: <u>408</u></p>`),
+ N(`<p class="big">23 × 14 = ?</p>`,322,"23×4=92, 23×10=230.","14'ü 10 ve 4 diye ayır.",{115:"İkinci satırı bir basamak kaydır: 1 aslında 10.",92:"10 ile çarpmayı da ekle."}),
+ S(`<p>Tanesi 25 TL olan paketten 8 tane: hangi işlem?</p>`,"25 × 8",[["25 + 8","Bu yalnız bir paket ve 8 TL eder."],["25 ÷ 8","Parayı paylaştırmıyoruz, 8 kez ödüyoruz."]],"8 kere 25."),
+]},
+{id:"bolme",ad:"Bölme: Tırlar ve Kitaplar",sim:"🚚",oyun:"bolme.html"},
+{id:"kalan",ad:"Kalanı yorumlamak",sim:"🚌",kart:[
+ A(`<p><u>Kalan</u> = paylaşılamayan artan.</p><p>17 elma, 5 kişi:</p>${buyuk("3'er, kalan 2")}`),
+ A(`<p>Soruya göre değişir:</p><p>🚌 Herkes gidecek → bölüme <u>1 ekle</u>.</p><p>✏️ Eşit dağıtılacak → artan <u>kalır</u>.</p>`),
+ N(`<p>26 öğrenci, 8 kişilik arabalar.</p><p class="big">En az kaç araba?</p>`,4,"3 araba yetmez, 2 kişi için 1 araba daha.","Kalan öğrenciler ne olacak?",{3:"3 arabaya 24 kişi sığar. 2 öğrenci yolda mı kalacak?"}),
+ N(`<p>26 kalem 8 çocuğa eşit dağıtılıyor.</p><p class="big">Her biri kaç kalem alır?</p>`,3,"Artan 2 kalem kutuda kalır.","Herkes eşit almalı.",{4:"4'er vermek için 32 kalem gerekir."}),
+]},
+{id:"zaman",ad:"Zaman",sim:"⏰",kart:[
+ A(`<p>1 yıl = 12 ay<br>1 ay = 30 gün<br>1 gün = 24 saat<br>1 saat = 60 dakika<br>1 dakika = 60 saniye</p>`),
+ N(`<p class="big">2 saat 15 dakika kaç dakika?</p>`,135,"60 + 60 + 15","1 saat 60 dakika.",{215:"Saat 100 değil, 60 dakika.",120:"15 dakikayı da ekle."}),
+ A(`<p>Tarih arası:</p><p>Önce <u>tam ayları</u> say, sonra <u>günleri</u>.</p><p>5 Mart → 17 Mayıs<br>5 Mart → 5 Mayıs = 2 ay<br>5 → 17 = 12 gün</p>`),
+ S(`<p>10 Nisan'dan 25 Haziran'a ne kadar var?</p>`,"2 ay 15 gün",[["3 ay 15 gün","10 Nisan'dan 10 Haziran'a say: kaç ay?"],["2 ay 25 gün","Günler 10'dan 25'e kadar sayılır."]],"10 Haziran'a 2 ay, sonra 15 gün."),
+]},
+{id:"cevre",ad:"Çevre",sim:"🟦",kart:[
+ A(`<p><u>Çevre</u> = şeklin etrafında yürümek.</p>${dik("12 cm","7 cm")}<p>12 + 7 + 12 + 7 = <u>38 cm</u></p>`),
+ A(`<p>Kısa yol: (uzun + kısa) × 2</p><p>Karede 4 kenar eşit: kenar × 4</p>`),
+ N(`${dik("9 cm","4 cm")}<p>Çevresi kaç cm?</p>`,26,"(9+4)×2","Dört kenarı da say.",{13:"Bu yalnız iki kenar. Karşılarında iki kenar daha var.",36:"9×4 alan olur. Çevre kenarların toplamı."}),
+ N(`<p>Karenin çevresi 20 cm.</p><p class="big">Bir kenarı kaç cm?</p>`,5,"4 eşit kenar.","20'yi kaç eşit kenara böleriz?",{80:"Çarpma değil: çevre zaten 4 kenarın toplamı."}),
+ A(`<p>Çevrenin <u>yarısı</u> = kısa + uzun.</p><p>Çevre 10 → yarısı 5</p><p>1 + 4 ve 2 + 3</p><p>Demek <u>2 farklı</u> dikdörtgen.</p>`),
+ N(`<p>Çevresi 12 cm, kenarları doğal sayı.</p><p class="big">Kaç farklı dikdörtgen?</p>`,3,"1-5, 2-4, 3-3 (kare de dikdörtgendir).","Yarısını al, iki sayının toplamı olarak yaz. Ters çevrilen aynısı.",{5:"1-5 ile 5-1 aynı şekil, sadece yan yatmış.",2:"3-3 karesini unutma."}),
+]},
+{id:"alan",ad:"Alan",sim:"🟨",kart:[
+ A(`<p><u>Alan</u> = şeklin içine sığan kare sayısı.</p>${izgara(6,3)}<p>3 sıra × 6 = <u>18 br²</u></p>`),
+ N(`${izgara(5,4)}<p>Alanı kaç birim kare?</p>`,20,"4 sıra × 5","Bir sırada kaç kare, kaç sıra var?",{18:"Bu çevre. Alan içindeki kareler."}),
+ S(`<p>Halı odanın <u>içini</u> kaplayacak. Neyi bulmalıyız?</p>`,"Alan",[["Çevre","Çevre yalnız kenar çizgisi, halı içini kaplar."]],"İçini kaplamak = alan."),
+]},
+{id:"geo",ad:"Açı, üçgen, çember",sim:"📐",kart:[
+ A(`<p>İki doğru kesişince X olur.</p>${xaci("40°","140°","40°")}<p>Karşılıklı açılar <u>eşit</u>.<br>Yan yana açılar <u>180°</u> eder.</p>`),
+ N(`${xaci("70°","a","")}<p>a kaç derece?</p>`,110,"180 − 70","Yan yana iki açı 180 eder.",{70:"Eşit olanlar karşılıklı açılar. a yan tarafta."}),
+ A(`<p>Üçgen, kenarına göre:</p><p>3 kenar eşit → <u>eşkenar</u><br>2 kenar eşit → <u>ikizkenar</u><br>hepsi farklı → <u>çeşitkenar</u></p>`),
+ S(`<p>Kenarları 5, 5, 8 olan üçgen?</p>`,"İkizkenar",[["Eşkenar","Üç kenar da eşit olmalıydı."],["Çeşitkenar","İki kenar aynı: 5 ve 5."]],"İki kenar eşit."),
+ A(`<p>Merkezden çember üzerine giden çizgi: <u>yarıçap</u>.</p>${cember}<p>Çemberler birbirinin merkezinden geçiyorsa KL, KM, LM hepsi yarıçap.</p>`),
+ S(`${cember}<p>KLM nasıl üçgen?</p>`,"Eşkenar",[["İkizkenar","LM de KM de yarıçap; KL de yarıçap. Kaç kenar eşit?"],["Çeşitkenar","Üçü de yarıçap, farklı olamazlar."]],"Üç kenar da yarıçap."),
+ A(`<p><u>Köşegen</u>: komşu olmayan iki köşeyi birleştiren çizgi.</p>${kosegen}`),
+]},
+/* ───── PROVALAR: her soruda önce mantık, sonra küçük ısınma, sonra yazılı sorusu ───── */
+{id:"p1",ad:"Yazılı provası 1",sim:"📝",kart:[
+ A(`<p>Yarıçapları eşit iki çember.</p><p>Merkezden kesişime giden her çizgi <u>yarıçap</u>.</p>`),
+ S(`${cember}<p><b>Soru 1.</b> Çemberler birbirinin merkezinden geçiyor. KLM üçgeninin kenarlarına göre adı?</p>`,"Eşkenar",[["İkizkenar","KL de bir yarıçap. Kaç kenar eşit oldu?"],["Çeşitkenar","Yarıçaplar eşitken kenarlar farklı olamaz."]],"Bütün kenar uzunlukları aynı."),
+ A(`<p>Okunuşu yazarken üç paket çiz.</p><p>Söylenmeyen basamak = <u>0</u></p>`),
+ N(`<p><b>Soru 2.</b> Bir gezegen Güneş'e <u>iki yüz yirmi yedi milyon dokuz yüz bin</u> km uzakta.</p><p>Rakamlarla yaz.</p>`,227900000,"227 | 900 | 000","Milyon paketi, bin paketi, birler paketi. Birler hiç söylenmedi.",{227900:"Birler paketi (000) eksik.",2279:"Her pakette 3 rakam olmalı."}),
+ A(`<p><u>Basamak</u> tek rakam, <u>basamak değeri</u> o rakamın gerçek büyüklüğü.</p>`),
+ N(`<p><b>Soru 3a.</b> 63 704 259 sayısında milyonlar <u>basamağındaki</u> rakam?</p>`,3,"63'ün sağdaki rakamı.","Milyonlar paketi 63. Basamak tek rakam.",{63:"63 bölük. Sorulan tek basamak.",6:"6, on milyonlar basamağında."}),
+ N(`<p><b>Soru 3b.</b> O rakamın basamak değeri?</p><p class="big">63 704 259</p>`,3000000,"3 milyon","Rakam × 1 000 000",{3:"Bu rakamın kendisi. Milyonlar yerinde duruyor."}),
+ A(`<p>“Toplam” → <u>toplama</u>.</p><p>Sayıyı yazınca soruyla <u>bir kez karşılaştır</u>. Eldeyi unutma.</p>`),
+ N(`<p><b>Soru 4.</b> Bir okul ilk yıl 468 375, ikinci yıl 257 846 fidan topladı.</p><p>İki yılda toplam kaç?</p>`,468375+257846,"Eldeler tamam.","Birlerden başla, her eldeyi sola yaz.",{615111:"Eldeleri eklemedin."}),
+ A(`<p>Bölmede 4 isim:</p><p><u>Bölünen</u>: paylaşılan<br><u>Bölen</u>: kaç kişiye<br><u>Bölüm</u>: herkese düşen<br><u>Kalan</u>: artan</p>`),
+ S(`<p><b>Soru 5.</b> 50 boya kalemi 12 öğrenciye eşit dağıtılıyor.</p><p><u>Bölen</u> hangisi?</p>`,"12 (öğrenci)",[["50 (kalem)","50 paylaşılan şey: bölünen."],["4","4, herkese düşen: bölüm."]],"Kaça paylaştırıyorsak o bölen."),
+ N(`<p>50 kalem, 12 öğrenci.</p><p class="big">Her biri en çok kaç kalem alır?</p>`,4,"Bölüm 4.","12'nin katları: 12, 24, 36, 48, 60",{5:"5'er için 60 kalem gerekir."}),
+ N(`<p>12 × 4 = 48 kalem verildi.</p><p class="big">Kalan kaç?</p>`,2,"Kalan 2. Kalan, bölenden küçük olmalı.","50 − 48"),
+ A(`<p>Karenin <u>4 kenarı eşit</u>. Çevre 4 kenarın toplamı.</p>`),
+ N(`<p><b>Soru 6.</b> Bir tel bükülüp çevresi 28 cm olan kare yapılıyor.</p><p>Bir kenarı kaç cm?</p>`,7,"28 ÷ 4","4 eşit parça.",{14:"Kareyi 2'ye değil 4 kenara böl.",112:"Çarpma değil, bölme: çevre zaten toplam."}),
+ A(`<p>Çevrenin yarısı = kısa + uzun.</p><p>Ters çevrilen dikdörtgen <u>aynı</u> dikdörtgendir.</p>`),
+ N(`<p><b>Soru 7.</b> Çevresi 18 cm, kenarları tam sayı olan <u>kaç farklı</u> dikdörtgen çizilir?</p>`,4,"1-8, 2-7, 3-6, 4-5","18'in yarısı 9. Toplamı 9 olan ikilileri yaz.",{8:"1-8 ile 8-1 aynı şekil."}),
+]},
+{id:"p2",ad:"Yazılı provası 2",sim:"📝",kart:[
+ A(`<p>Komşu olmayan iki köşeyi birleştiren çizginin özel bir adı var.</p>`),
+ S(`${kosegen}<p><b>Soru 1.</b> Kesik çizgi dikdörtgenin neyi?</p>`,"Köşegeni",[["Kenarı","Kenar, komşu iki köşeyi birleştirir."],["Yarıçapı","Yarıçap çemberde olur."]],"Komşu olmayan köşeler = köşegen."),
+ A(`<p>Doğru / yanlış sorusunda her cümleyi <u>resim çizerek</u> dene.</p>`),
+ EH(`<p><b>Soru 2a.</b> Merkezden kesişim noktasına çizilen çizgi yarıçaptır.</p><p>Doğru mu?</p>`,"Evet","Merkezden çember üzerindeki noktaya giden çizgiye ne denirdi?","Doğru."),
+ EH(`<p><b>2b.</b> Yarıçapları farklı iki çemberle eşkenar üçgen her zaman çizilir.</p><p>Doğru mu?</p>`,"Hayır","Kenarlardan biri küçük, biri büyük yarıçap olur. Eşit olurlar mı?","Yanlış: yarıçaplar farklıysa kenarlar da farklı."),
+ A(`${boluk(73026415)}<p>Her bölüğü ayrı ayrı oku.</p>`),
+ N(`<p><b>Soru 3.</b> 73 026 415</p><p>Binler bölüğündeki sayı?</p>`,26,"026 = yirmi altı bin","Ortadaki paket.",{73:"73 milyonlar bölüğü.",415:"415 birler bölüğü."}),
+ S(`<p><b>Soru 4.</b> 24 560 000 nasıl okunur?</p>`,"yirmi dört milyon beş yüz altmış bin",[["yirmi dört milyon beş yüz altmış","“bin” nerede? 560 binler paketinde."],["iki milyon dört yüz elli altı bin","Paketleri sağdan üçer ayır: 24 | 560 | 000."]],"Paket + adı."),
+ N(`<p><b>Soru 5.</b> Milyonlar: 38 · Binler: 700 · Birler: 250</p><p>Sayıyı yaz.</p>`,38700250,"38 700 250","Paketleri yan yana koy.",{38725:"Paketlerdeki 0'lar da yazılır."}),
+ A(`<p>“Ne kadar azaldı?” = <u>fark</u> = çıkarma.</p>`),
+ N(`<p><b>Soru 6.</b> Geçen yıl 62 000, bu yıl 38 000 saha buz eridi.</p><p>Bu yıl kaç saha daha az?</p>`,24000,"62 000 − 38 000","Büyükten küçüğü çıkar.",{100000:"Topladın. Soru farkı istiyor."}),
+ A(`<p>Aynı fiyattan çok tane → <u>çarpma</u>.</p>`),
+ N(`<p><b>Soru 7.</b> Tanesi 35 TL olan paketten 12 tane alındı.</p><p>Kaç TL ödenir?</p>`,420,"35 × 12","35×10 ve 35×2",{47:"Toplama değil: 12 kere 35.",105:"İkinci basamak 10 eder: 35×10."}),
+ A(`<p>Bölmede: <u>böl → çarp → çıkar → indir</u></p><p>İndirince bölünmüyorsa bölüme <u>0</u> yazılır.</p>`),
+ N(`<p><b>Soru 8.</b> 288 768 kitap 12 tıra eşit konuyor.</p><p>Her tıra kaç kitap?</p>`,24064,"288 768 ÷ 12 = 24 064","Kâğıtta yap. 7 içinde 12 yoksa bölüme 0 yaz.",{2464:"Bir adımda bölünmüyordu: bölüme 0 yazmayı unuttun."}),
+ A(`<p>Çevre: karede kenar × 4, dikdörtgende (kısa + uzun) × 2.</p>`),
+ N(`<p><b>Soru 9a.</b> Bir kenarı 4 cm olan karenin çevresi?</p>`,16,"4 × 4","4 kenar."),
+ N(`<p><b>9b.</b> Kenarları 3 cm ve 9 cm dikdörtgenin çevresi?</p>`,24,"(3+9)×2","Dört kenarı say.",{12:"Yarısını buldun.",27:"Bu alan."}),
+ N(`<p><b>9c.</b> Kenarları 2 cm ve 7 cm dikdörtgenin çevresi?</p>`,18,"(2+7)×2","Dört kenarı say.",{9:"Yarısını buldun.",14:"Bu alan."}),
+]},
+{id:"p3",ad:"Yazılı provası 3",sim:"📝",kart:[
+ A(`<p>Üçgenin <u>iki kimliği</u> olur: kenarına göre ve açısına göre.</p><p>Geniş açı: 90°'den büyük.</p>`),
+ S(`<p><b>Soru 1.</b> Bir üçgen hem geniş açılı hem ikizkenar olabilir mi?</p>`,"Olur: 100°, 40°, 40°",[["Olmaz","İki kenarı eşit tut, aradaki açıyı aç: 90°'yi geçebilir mi?"],["Olur: 100°, 100°, 20°","Üçgenin açıları toplamı 180. İki geniş açı sığmaz."]],"Açıklama sorusunda örnek ver."),
+ A(`<p>Eşit yarıçaplı çemberler: merkezden kesişime giden <u>iki çizgi hep eşit</u>.</p>`),
+ S(`<p><b>Soru 2.</b> Bu yolla çeşitkenar üçgen olur mu? Neden?</p>`,"Olmaz, iki kenar yarıçap ve eşit",[["Olur, noktayı kaydırırız","Kesişim noktası iki merkeze de yarıçap kadar uzakta."],["Olmaz, çünkü açıları dar","Sebep açı değil, kenarların uzunluğu."]],"Sebebi yazmayı unutma."),
+ A(`<p>Harfli sayıda harfe değer ver, <u>iki durumu ayrı</u> incele.</p><p>Önce basamak say.</p>`),
+ S(`<p><b>Soru 3.</b> K=97A40000 · L=104300000 · M=A8750000</p><p><u>A = 9</u> ise büyükten küçüğe?</p>`,"L > M > K",[["M > L > K","L 9 basamaklı, diğerleri 8."],["L > K > M","A=9 ise K=97 940 000, M=98 750 000."]],"9 yerine koyup karşılaştırdın."),
+ S(`<p>K=97A40000 · L=104300000 · M=A8750000</p><p><u>A, 9 değilse</u>?</p>`,"L > K > M",[["L > M > K","A en çok 8: M en fazla 88 750 000 olur."],["K > L > M","L hâlâ 9 basamaklı."]],"M artık 9'la başlayamıyor."),
+ A(`<p>Kartlar karışık: her parçayı <u>kendi basamağına</u> koy, boşlara 0.</p>`),
+ N(`<p><b>Soru 4.</b></p><p class="big">4×10 · 6×1 000 000 · 7×1 000 · 2×100 000</p><p>Sayı kaç?</p>`,6207040,"6 207 040","Önce en büyük parçayı yerleştir.",{6274:"Boş basamaklara 0 koy."}),
+ A(`<p>Sayıdaki rakamı bul, hangi basamaktaysa çarpan odur.</p>`),
+ N(`<p><b>Soru 5.</b> 8 035 200 = 8×1 000 000 + 3×<u>K</u> + 5×1000 + 2×L</p><p>K kaç?</p>`,10000,"3, on binler basamağında.","Sayıda 3 nerede duruyor?",{30000:"30 000, 3×K'nin tamamı. K yalnız çarpan."}),
+ N(`<p>8 035 200 = … + 2×<u>L</u></p><p>L kaç?</p>`,100,"2, yüzler basamağında.","Sayıda 2 nerede?",{200:"200, 2×L'nin tamamı."}),
+ A(`<p>Hangisi ucuz? <u>1 tanesinin fiyatını</u> bul: fiyat ÷ adet.</p>`),
+ N(`<p><b>Soru 6.</b> A: 8 tablet 200 TL</p><p>A'da 1 tablet kaç TL?</p>`,25,"200 ÷ 8","Parayı tablet sayısına paylaştır."),
+ N(`<p>B: 15 tablet 330 TL</p><p>B'de 1 tablet kaç TL?</p>`,22,"330 ÷ 15","330'u 15'e böl."),
+ S(`<p>Hangisi daha ekonomik?</p>`,"B kutusu",[["A kutusu","Toplamı az ama tanesi 25 TL. B'de kaç TL?"]],"Tanesi ucuz olan ekonomik."),
+ A(`<p>Herkes gidecekse kalan için <u>bir araç daha</u>.</p>`),
+ N(`<p><b>Soru 7.</b> 150 öğrenci, 24 kişilik servisler.</p><p>En az kaç servis?</p>`,7,"6 servis 144 kişi, 6 kişi için 1 servis daha.","Kalan öğrencileri düşün.",{6:"6 servise 144 kişi sığar. Diğer 6 öğrenci?"}),
+]},
+{id:"p4",ad:"Yazılı provası 4",sim:"🏆",kart:[
+ A(`<p>Karşılıklı açı eşit, yan açı 180'e tamamlar.</p>`),
+ N(`${xaci("55°","c","b")}<p><b>Soru 1.</b> b kaç derece?</p>`,55,"Karşılıklı açılar eşit.","b, 55°'nin karşısında.",{125:"b karşıda, yanda değil."}),
+ N(`${xaci("55°","c","b")}<p>c kaç derece?</p>`,125,"180 − 55","c, 55°'nin yanında.",{55:"c yan tarafta: 180'e tamamla."}),
+ A(`<p>Harfli sayıyı bulmak için okunuşu yaz, <u>altına harfli hâlini</u> koy.</p><p>Sayı değeri = rakamın kendisi.</p>`),
+ N(`<p><b>Soru 2.</b> 3A5 600 000 0B0, okunuşu: üç yüz yetmiş beş milyar altı yüz milyon doksan.</p><p>Rakamların toplamı?</p>`,30,"A=7, B=9 → 3+7+5+6+9","Önce A ve B'yi bul, sonra sıfır olmayanları topla.",{14:"A ve B'yi de eklemelisin."}),
+ A(`<p>Önce tam ayları, sonra günleri say.</p>`),
+ S(`<p><b>Soru 3.</b> Ali 8 Ekim'de başladı, 20 Aralık'ta bitirdi.</p><p>Ne kadar sürdü?</p>`,"2 ay 12 gün",[["3 ay 12 gün","8 Ekim → 8 Aralık kaç ay?"],["2 ay 20 gün","Günler 8'den 20'ye sayılır."]],"2 ay + 12 gün."),
+ A(`<p>Paket paket yaz. Eksik basamağa 0.</p>`),
+ N(`<p><b>Soru 4a.</b> altı yüz dört milyon otuz bin beş yüz on sekiz</p><p>Rakamla yaz.</p>`,604030518,"604 | 030 | 518","Binler paketi “otuz”: 3 rakam olmalı.",{60430518:"Binler paketi 030 olmalı."}),
+ N(`<p><b>4b.</b> 604 030 518 sayısında <u>on binler basamağındaki</u> rakam?</p>`,3,"Binler paketi 030.","030: yüz binler, on binler, binler.",{0:"0, yüz binler ve binler basamağında."}),
+ N(`<p><b>4c.</b> 604 030 518'de birler ve binler paketleri yer değiştirirse?</p>`,604518030,"604 518 030","Milyonlar yerinde kalır."),
+ A(`<p>Çözümlemede <u>0 olan basamaklar yazılmaz</u>. O yüzden az kart olur.</p>`),
+ N(`<p><b>Soru 5.</b> 340 070 500 020</p><p>Kartlar: 3×100 000 000 000 · 4×10 000 000 000 · 7×10 000 000 · 5×100 000</p><p>Eksik kartın değeri?</p>`,20,"2 × 10","Sayıda hangi rakam henüz kartlarda yok?",{2:"2 rakam. Kartın değeri rakam × basamak."}),
+ A(`<p>Her parçayı basamağına koy, boş kalan her yere 0.</p>`),
+ N(`<p><b>Soru 6.</b></p><p>1×10 000 000 000 + 3×100 000 000 + 8×10 000 + 4×1 000 + 6×100</p><p>Sayı kaç?</p>`,10300084600,"10 300 084 600","11 basamak çiz, parçaları yerleştir.",{1030084600:"Bir basamak eksik: 11 basamaklı olmalı."}),
+ A(`<p>🎉 Provaların hepsi bitti!</p><p>Şimdi kitaptaki provaları (s.78-93) kâğıtta çöz.</p>`),
+]},
+];

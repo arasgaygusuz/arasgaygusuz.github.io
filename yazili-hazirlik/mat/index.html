@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matematik · Yazılı Hazırlık</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{background:#dcebf8;color:#1f2933;font:clamp(13px,2.3vh,19px)/1.4 ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#u{height:100vh;height:100dvh;max-width:960px;margin:auto;display:grid;gap:1vh;padding:1vh 12px calc(1vh + env(safe-area-inset-bottom));grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+header{display:flex;gap:8px;align-items:center}#bas{flex:1;text-align:center;line-height:1.2;min-width:0}#bas b{font-weight:600}
+#cubuk{height:7px;background:#c6d6ea;border-radius:9px;margin-top:4px;overflow:hidden}#cubuk i{display:block;height:100%;background:#2f9e68;transition:width .4s}
+button,a.d{font:inherit;border:0;border-radius:14px;background:#fff;color:#1d4a86;cursor:pointer;border-bottom:3px solid #b7c8de;min-height:5.6vh;padding:2px 10px;text-decoration:none;touch-action:manipulation}
+button:active{transform:translateY(2px);border-bottom-width:1px}button:disabled{opacity:.3}
+header button,header a.d{min-width:42px;display:flex;align-items:center;justify-content:center;font-size:1.15em}
+.ana{background:#2563b0;border-color:#184679;color:#fff;font-weight:600;width:100%;font-size:1.1em}
+#kart{background:#fff;border-radius:18px;padding:1.4vh 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1vh;text-align:center;min-height:0;animation:gel .25s}
+@keyframes gel{from{opacity:.2;transform:translateY(6px)}}
+.cok{font-size:1.9em;line-height:1.2}.big{font-size:1.3em;line-height:1.3}b{font-weight:600}
+u{text-decoration-color:#e8a200;text-decoration-thickness:3px;text-underline-offset:3px}
+pre{font:1.2em/1.25 ui-monospace,Menlo,monospace;text-align:left}
+.ciz{width:min(100%,300px);max-height:20vh;flex:0 1 auto;min-height:0;font-size:15px;fill:#1f2933}
+.boluk{display:flex;gap:10px;justify-content:center}.boluk b{font-size:1.6em;display:block;font-weight:600}.boluk small{display:block;font-size:.75em}
+#nb:not(:empty){border-radius:12px;padding:.8vh 12px;background:#fdf0d5;animation:gel .3s}#nb.iyi{background:#d9f2e2}
+.sec{display:grid;gap:8px}.sec button{font-size:1.1em;padding:4px 10px;min-height:6vh}
+#ekran{display:block;text-align:center;background:#fff;border-radius:12px;font-size:1.4em;min-height:4.6vh;margin-bottom:5px;letter-spacing:1px}
+.tus{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.tus button{font-size:1.2em;padding:0}.tus .ana{font-size:1.2em}
+.harita{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;height:100%;grid-auto-rows:1fr}
+.harita button{display:flex;align-items:center;gap:6px;text-align:left;background:#eef4fb;padding:2px 8px;font-size:.9em;line-height:1.15;min-height:0;min-width:0}
+.harita button span:first-child{font-size:1.4em}.harita small{display:block;color:#52606d;font-size:.85em}
+.harita .bitti{background:#d9f2e2}.harita .simdi{outline:3px solid #2563b0}
+.rozet{font-size:3em;animation:pat .7s both}@keyframes pat{from{transform:scale(.2)}70%{transform:scale(1.2)}}
+@media (orientation:landscape){
+ body{font-size:clamp(11px,2.9vh,18px)}
+ #u{grid-template-columns:minmax(0,1fr) minmax(220px,320px);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ header{grid-column:1/-1}#kontrol{align-self:center}button,a.d{min-height:8vh}
+ .tus{grid-template-columns:repeat(3,1fr)}.ciz{max-height:26vh}
+ .harita{grid-template-columns:repeat(3,1fr)}#u.haritada{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+}
+@media (max-height:700px){#kart{gap:.6vh;padding:6px 10px}.ciz{max-height:15vh}.cok{font-size:1.5em}.big{font-size:1.15em}pre{font-size:1em}}
+@media (max-height:430px){#kart{line-height:1.25}.ciz{max-height:22vh}.sec{gap:5px}.sec button{min-height:9vh}}
+</style></head><body>
+<div id="u">
+<header><button id="harita" aria-label="Seviye haritası">🗺️</button><button id="geri" aria-label="Geri">‹</button><div id="bas"></div><button id="ileri" aria-label="İleri">›</button><button id="ses"></button></header>
+<main id="kart" aria-live="polite"></main>
+<div id="kontrol"></div>
+</div>
+<script src="../ses.js"></script><script src="icerik.js"></script><script>
+const $=s=>document.querySelector(s),KEY="yh-mat";
+let K={yer:{},uzak:{},bitti:{}};try{K=Object.assign(K,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const sakla=()=>localStorage.setItem(KEY,JSON.stringify(K));
+let sv=null,yer=0;
+sesDugmesi($("#ses"));
+
+function ilerleme(s){
+  if(K.bitti[s.id])return "✓ bitti";
+  if(s.oyun)return K.son===s.id?"kaldığın yer":"oyun";
+  return K.uzak[s.id]?`${K.uzak[s.id]} / ${s.kart.length}`:`${s.kart.length} adım`;
+}
+function harita(){
+  sv=null;document.onkeydown=null;$("#u").classList.add("haritada");
+  const biten=SEVIYE.filter(s=>K.bitti[s.id]).length;
+  $("#bas").innerHTML=`<b>Matematik haritası</b><div id="cubuk"><i style="width:${100*biten/SEVIYE.length}%"></i></div>`;
+  $("#geri").disabled=$("#ileri").disabled=true;
+  $("#kart").innerHTML=`<div class="harita">${SEVIYE.map((s,i)=>`<button data-i="${i}" class="${K.bitti[s.id]?"bitti":""} ${K.son===s.id?"simdi":""}"><span>${s.sim}</span><span>${i+1}. ${s.ad}<small>${ilerleme(s)}</small></span></button>`).join("")}</div>`;
+  $("#kart").querySelectorAll("button").forEach(b=>b.onclick=()=>{ses("tik");ac(SEVIYE[+b.dataset.i])});
+  $("#kontrol").innerHTML=K.son?`<button class="ana">▶ Kaldığım yerden devam</button>`:`<button class="ana">▶ Başla</button>`;
+  $("#kontrol button").onclick=()=>{ses("tik");ac(SEVIYE.find(s=>s.id===K.son)||SEVIYE[0])};
+}
+function ac(s){
+  K.son=s.id;sakla();
+  if(s.oyun){location.href=s.oyun;return}
+  sv=s;yer=Math.min(K.yer[s.id]||0,s.kart.length);if(K.bitti[s.id]&&yer>=s.kart.length)yer=0;
+  goster();
+}
+function goster(){
+  $("#u").classList.remove("haritada");document.onkeydown=null;
+  const n=sv.kart.length,id=sv.id,c=sv.kart[yer];
+  K.yer[id]=yer;K.son=id;K.uzak[id]=Math.max(K.uzak[id]||0,yer);sakla();
+  $("#bas").innerHTML=`<b>${sv.sim} ${sv.ad}</b><div id="cubuk"><i style="width:${100*yer/n}%"></i></div>`;
+  $("#geri").disabled=!yer;$("#ileri").disabled=yer>=K.uzak[id];
+  const kart=$("#kart"),k=$("#kontrol");kart.style.animation="none";void kart.offsetWidth;kart.style.animation="";
+  if(!c){   // seviye bitti
+    const sira=SEVIYE.indexOf(sv),sonraki=SEVIYE[sira+1];K.bitti[id]=true;if(sonraki){K.son=sonraki.id}sakla();ses("bitti");
+    kart.innerHTML=`<div class="rozet">🏅</div><p class="cok">Seviye ${sira+1} tamam!</p><p>${sv.ad} bitti. Aferin Aras!</p>`;
+    k.innerHTML=`<button class="ana">${sonraki?`Sıradaki: ${sonraki.ad} →`:"Haritaya dön"}</button>`;
+    k.firstChild.onclick=()=>{ses("tik");sonraki?ac(sonraki):harita()};return;
+  }
+  if(c.t==="a"){
+    kart.innerHTML=c.html;k.innerHTML=`<button class="ana">Tamam, anladım</button>`;
+    k.firstChild.onclick=()=>{ses("tik");yer++;goster()};return;
+  }
+  kart.innerHTML=c.soru+`<div id="nb"></div>`;
+  const not=(m,iyi)=>{const e=$("#nb");e.className=iyi?"iyi":"";e.innerHTML="";void e.offsetWidth;e.innerHTML=m};
+  const dogru=()=>{ses("dogru");not(c.iyi,true);document.onkeydown=null;K.uzak[id]=Math.max(K.uzak[id],yer+1);sakla();$("#ileri").disabled=false;
+    k.innerHTML=`<button class="ana">Devam</button>`;k.firstChild.onclick=()=>{ses("tik");yer++;goster()}};
+  if(c.t==="s"){
+    const l=[[c.dogru,null],...c.yanlis].sort(()=>Math.random()-.5);
+    k.innerHTML=`<div class="sec">${l.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</div>`;
+    k.querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=l[b.dataset.i];if(x[1]===null)return dogru();ses("yanlis");b.disabled=true;not(x[1])});
+    return;
+  }
+  let v="",yanlis=0;
+  k.innerHTML=`<output id="ekran">&nbsp;</output><div class="tus">${[1,2,3,4,5,6,7,8,9,0,"⌫","✓"].map(t=>`<button data-t="${t}" class="${t==="✓"?"ana":""}">${t}</button>`).join("")}</div>`;
+  const bas=t=>{
+    if(t==="✓"){if(!v)return;const g=Number(v);if(g===c.cevap)return dogru();
+      ses("yanlis");not(c.hata[g]||(yanlis++?`${c.ipucu} Kâğıda yazıp adım adım dene.`:c.ipucu));v="";$("#ekran").innerHTML="&nbsp;";return}
+    ses("tik");v=t==="⌫"?v.slice(0,-1):(v+t).slice(0,12);$("#ekran").innerHTML=v?f(v):"&nbsp;";
+  };
+  k.querySelectorAll(".tus button").forEach(b=>b.onclick=()=>bas(b.dataset.t));
+  document.onkeydown=e=>{if(/^\d$/.test(e.key))bas(e.key);else if(e.key==="Backspace")bas("⌫");else if(e.key==="Enter"){e.preventDefault();bas("✓")}};
+}
+$("#harita").onclick=()=>{ses("tik");harita()};
+$("#geri").onclick=()=>{if(yer){ses("tik");yer--;goster()}};
+$("#ileri").onclick=()=>{if(yer<K.uzak[sv.id]){ses("tik");yer++;goster()}};
+// açılışta kaldığı yere git
+const son=SEVIYE.find(s=>s.id===K.son);
+if(location.hash==="#harita"||!son){history.replaceState(null,"",location.pathname);harita()}else if(son.oyun){location.href=son.oyun}else ac(son);
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+</script></body></html>
