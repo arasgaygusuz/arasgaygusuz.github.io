@@ -44,6 +44,7 @@ pre{font:1.2em/1.25 ui-monospace,Menlo,monospace;text-align:left}
 </div>
 <script src="../ses.js"></script><script src="icerik.js"></script><script>
 const $=s=>document.querySelector(s),KEY="yh-mat";
+if(location.search==="?sifirla"){localStorage.removeItem("yh-mat");history.replaceState(null,"",location.pathname)}
 let K={yer:{},uzak:{},bitti:{}};try{K=Object.assign(K,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const sakla=()=>localStorage.setItem(KEY,JSON.stringify(K));
 let sv=null,yer=0;
@@ -63,6 +64,8 @@ function harita(){
   $("#kart").querySelectorAll("button").forEach(b=>b.onclick=()=>{ses("tik");ac(SEVIYE[+b.dataset.i])});
   $("#kontrol").innerHTML=K.son?`<button class="ana">▶ Kaldığım yerden devam</button>`:`<button class="ana">▶ Başla</button>`;
   $("#kontrol button").onclick=()=>{ses("tik");ac(SEVIYE.find(s=>s.id===K.son)||SEVIYE[0])};
+  if(K.son){const k=$("#kontrol"),r=document.createElement("button");r.textContent="↺ Baştan başla (sıfırla)";r.style.cssText="width:100%;margin-top:6px";k.append(r);
+    r.onclick=()=>{ses("tik");if(!r.dataset.emin){r.dataset.emin=1;r.textContent="Emin misin? Bir daha dokun";return}localStorage.removeItem(KEY);K={yer:{},uzak:{},bitti:{}};harita()}}
 }
 function ac(s){
   K.son=s.id;sakla();
