@@ -1,0 +1,40 @@
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{background:#dcebf8;color:#1f2933;font:clamp(13px,2.3vh,19px)/1.4 ui-rounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#u{height:100vh;height:100dvh;max-width:960px;margin:auto;display:grid;gap:1vh;padding:1vh 12px calc(1vh + env(safe-area-inset-bottom));grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+header{display:flex;gap:8px;align-items:center}#bas{flex:1;text-align:center;line-height:1.2;min-width:0}#bas b{font-weight:600}
+#cubuk{height:7px;background:#c6d6ea;border-radius:9px;margin-top:4px;overflow:hidden}#cubuk i{display:block;height:100%;background:#2f9e68;transition:width .4s}
+button,a.d{font:inherit;border:0;border-radius:14px;background:#fff;color:#1d4a86;cursor:pointer;border-bottom:3px solid #b7c8de;min-height:5.6vh;padding:2px 10px;text-decoration:none;touch-action:manipulation}
+button:active{transform:translateY(2px);border-bottom-width:1px}button:disabled{opacity:.3}
+header button,header a.d{min-width:42px;display:flex;align-items:center;justify-content:center;font-size:1.15em}
+.ana{background:#2563b0;border-color:#184679;color:#fff;font-weight:600;width:100%;font-size:1.1em}
+#kart{background:#fff;border-radius:18px;padding:1.4vh 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1vh;text-align:center;min-height:0;animation:gel .25s}
+@keyframes gel{from{opacity:.2;transform:translateY(6px)}}
+.cok{font-size:1.9em;line-height:1.2}.big{font-size:1.3em;line-height:1.3}b{font-weight:600}
+u{text-decoration-color:#e8a200;text-decoration-thickness:3px;text-underline-offset:3px}
+pre{font:1.2em/1.25 ui-monospace,Menlo,monospace;text-align:left}
+.ciz{width:min(100%,300px);max-height:20vh;flex:0 1 auto;min-height:0;font-size:15px;fill:#1f2933}
+.boluk{display:flex;gap:10px;justify-content:center}.boluk b{font-size:1.6em;display:block;font-weight:600}.boluk small{display:block;font-size:.75em}
+#nb:not(:empty){border-radius:12px;padding:.8vh 12px;background:#fdf0d5;animation:gel .3s}#nb.iyi{background:#d9f2e2}
+.sec{display:grid;gap:8px}.sec button{font-size:1.1em;padding:4px 10px;min-height:6vh}
+#ekran{display:block;text-align:center;background:#fff;border-radius:12px;font-size:1.4em;min-height:4.6vh;margin-bottom:5px;letter-spacing:1px}
+.tus{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.tus button{font-size:1.2em;padding:0}.tus .ana{font-size:1.2em}
+.harita{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;height:100%;grid-auto-rows:1fr}
+.harita button{display:flex;align-items:center;gap:6px;text-align:left;background:#eef4fb;padding:2px 8px;font-size:.9em;line-height:1.15;min-height:0;min-width:0}
+.harita button span:first-child{font-size:1.4em}.harita small{display:block;color:#52606d;font-size:.85em}
+.harita .bitti{background:#bfe8cf;border-bottom-color:#2f9e68}.harita .yarim{background:linear-gradient(to top,#e8a200 5px,transparent 5px),linear-gradient(to right,#ffe29a var(--p),#fff6dc var(--p));border-bottom-color:#e8a200}.harita .yeni{background:#f4f7fb}.harita .simdi{outline:3px solid #2563b0}
+.rozet{font-size:3em;animation:pat .7s both}@keyframes pat{from{transform:scale(.2)}70%{transform:scale(1.2)}}
+@media (orientation:landscape){
+ body{font-size:clamp(11px,2.9vh,18px)}
+ #u{grid-template-columns:minmax(0,1fr) minmax(220px,320px);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ header{grid-column:1/-1}#kontrol{align-self:center}button,a.d{min-height:8vh}
+ .tus{grid-template-columns:repeat(3,1fr)}.ciz{max-height:26vh}
+ .harita{grid-template-columns:repeat(3,1fr)}#u.haritada{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+}
+@media (max-height:700px){#kart{gap:.6vh;padding:6px 10px}.ciz{max-height:15vh}.cok{font-size:1.5em}.big{font-size:1.15em}pre{font-size:1em}}
+@media (max-height:430px){#kart{line-height:1.25}.ciz{max-height:22vh}.sec{gap:5px}.sec button{min-height:9vh}}
+.yardim{margin-top:6px;width:100%;background:#fff}
+.adim{background:#eef4fb;border-radius:12px;padding:.8vh 12px;width:100%;animation:gel .3s}
+.soyle{min-height:4.6vh;background:#eef4fb;padding:0 10px}
+.liste{display:grid;grid-template-columns:auto 1fr;gap:.6vh 10px;text-align:left;align-items:center}
+
+.harita{grid-auto-rows:minmax(0,1fr)}.harita button{overflow:hidden}@media (orientation:portrait){.harita button{font-size:.82em}.harita button span:first-child{font-size:1.2em}}

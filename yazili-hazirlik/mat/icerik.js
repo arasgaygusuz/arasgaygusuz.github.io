@@ -1,8 +1,3 @@
-// A: anlatım kartı · S: seçmeli (her yanlışın nedeni) · N: sayı yazmalı
-const A=(html)=>({t:"a",html});
-const S=(soru,dogru,yanlis,iyi)=>({t:"s",soru,dogru,yanlis,iyi});   // yanlis: [[seçenek, neden], ...]
-const N=(soru,cevap,iyi,ipucu,hata={})=>({t:"n",soru,cevap,iyi,ipucu,hata});
-const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
 const buyuk=x=>`<p class="cok">${x}</p>`;
 const boluk=(n,adlar)=>{const g=f(n).split("\u00a0"),ad=["milyarlar","milyonlar","binler","birler"].slice(-g.length),r=["#7a3fb5","#b3361b","#1f7a3d","#1d4a86"].slice(-g.length);
  return `<div class="boluk">${g.map((x,i)=>`<span style="color:${r[i]}"><b>${x}</b>${adlar===false?"":`<small>${ad[i]}</small>`}</span>`).join("")}</div>`};
@@ -71,6 +66,14 @@ const SEVIYE=[
  N(`${izgara(5,4)}<p>Alanı kaç birim kare?</p>`,20,"4 sıra × 5","Bir sırada kaç kare, kaç sıra var?",{18:"Bu çevre. Alan içindeki kareler."}),
  S(`<p>Halı odanın <u>içini</u> kaplayacak. Neyi bulmalıyız?</p>`,"Alan",[["Çevre","Çevre yalnız kenar çizgisi, halı içini kaplar."]],"İçini kaplamak = alan."),
 ]},
+{id:"cok",ad:"Çokgenler",sim:"🔷",kart:[
+ A(`<p><u>Çokgen</u>: düz çizgilerden oluşan <u>kapalı</u> şekil.</p><svg class="ciz" viewBox="0 0 240 90"><g fill="#e3edfb" stroke="#2563b0" stroke-width="3"><path d="M10 80L45 10L80 80Z"/><path d="M95 20H155V75H95Z"/><path d="M170 45L195 10L230 30L220 80L180 75Z"/></g></svg><p>üçgen · dörtgen · beşgen</p>`),
+ N(`<p class="big">Altıgenin kaç köşesi var?</p>`,6,"Kenar sayısı = köşe sayısı.","“Altı-gen” adındaki sayıya bak.",{5:"Beş kenarlı olan beşgen."}),
+ A(`<p><u>Köşegen</u>: komşu olmayan iki köşeyi birleştirir.</p>${kosegen}`),
+ N(`<p class="big">Bir dörtgende kaç köşegen var?</p>`,2,"Karşılıklı köşeler: 2 çift.","Bir kare çiz, karşı köşeleri birleştir.",{4:"Bunlar kenar. Köşegen karşı köşeye gider."}),
+ A(`<p><u>Düzgün çokgen</u>: <u>bütün</u> kenarlar eşit ve <u>bütün</u> açılar eşit.</p><p>Kare ✔ · eşkenar üçgen ✔</p>`),
+ S(`<p>Dikdörtgen düzgün çokgen mi?</p>`,"Hayır, kenarları eşit değil",[["Evet, açıları 90°","Açılar eşit ama kenarlar da eşit olmalı."],["Hayır, açıları farklı","Dikdörtgenin açıları hep 90°."]],"İki şart birden gerekir."),
+]},
 {id:"geo",ad:"Açı, üçgen, çember",sim:"📐",kart:[
  A(`<p>İki doğru kesişince X olur.</p>${xaci("40°","140°","40°")}<p>Karşılıklı açılar <u>eşit</u>.<br>Yan yana açılar <u>180°</u> eder.</p>`),
  N(`${xaci("70°","a","")}<p>a kaç derece?</p>`,110,"180 − 70","Yan yana iki açı 180 eder.",{70:"Eşit olanlar karşılıklı açılar. a yan tarafta."}),
@@ -79,6 +82,53 @@ const SEVIYE=[
  A(`<p>Merkezden çember üzerine giden çizgi: <u>yarıçap</u>.</p>${cember}<p>Çemberler birbirinin merkezinden geçiyorsa KL, KM, LM hepsi yarıçap.</p>`),
  S(`${cember}<p>KLM nasıl üçgen?</p>`,"Eşkenar",[["İkizkenar","LM de KM de yarıçap; KL de yarıçap. Kaç kenar eşit?"],["Çeşitkenar","Üçü de yarıçap, farklı olamazlar."]],"Üç kenar da yarıçap."),
  A(`<p><u>Köşegen</u>: komşu olmayan iki köşeyi birleştiren çizgi.</p>${kosegen}`),
+]},
+{id:"m1",ad:"MEBİ benzeri 1: şekil ve sayı",sim:"⭐",kart:[
+ A(`<p><u>Çokgen</u> için iki şart:</p><p>1) Bütün kenarlar <u>düz çizgi</u><br>2) Şekil <u>kapalı</u></p><p>En az 3 kenar.</p>`),
+ S(`<svg class="ciz" viewBox="0 0 270 90"><g fill="none" stroke="#1d4a86" stroke-width="3"><path d="M10 40L45 10L80 40L65 70L25 70Z"/><path d="M110 40L135 10L170 40L155 70L115 70"/><path d="M200 70A32 32 0 0 1 264 70Z"/></g><g text-anchor="middle"><text x="45" y="88">I</text><text x="137" y="88">II</text><text x="232" y="88">III</text></g></svg><p>Hangisi çokgen?</p>`,"Yalnız I",[["I ve II","II'de bir boşluk var: kapalı değil."],["I ve III","III'ün üstü eğri: düz çizgi olmalı."]],"Kapalı ve hepsi düz."),
+ A(`<p><u>Düzgün çokgen</u>: bütün kenarlar ve açılar eşit.</p><p>İç açı + dış açı = <u>180°</u> (yan yana).</p><svg class="ciz" viewBox="0 0 220 110"><path d="M70 90L40 50L70 10L120 10L150 50L120 90Z" fill="#e3edfb" stroke="#2563b0" stroke-width="3"/><path d="M120 90L200 90" stroke="#c2410c" stroke-width="3"/><text x="106" y="83">iç</text><text x="142" y="83">dış</text></svg>`),
+ N(`<p>Düzgün altıgenin bir iç açısı 120°.</p><p class="big">Dış açısı kaç derece?</p>`,60,"180 − 120","İç ve dış açı yan yana: toplamı 180.",{240:"360 değil, düz çizgi 180 eder."}),
+ A(`<p>Üçgenin üç açısı toplam <u>180°</u>.</p><p>İkizkenarda iki açı eşittir.</p>`),
+ S(`<p>Bir açısı 90° olan <u>eşkenar</u> üçgen çizilebilir mi?</p>`,"Hayır, her açısı 60°",[["Evet, çizilir","Eşkenarda üç açı eşit. 180'i 3'e böl."],["Hayır, açıları 90'ar","Üç tane 90, 270 eder."]],"180 ÷ 3 = 60. Nedenini yazmayı unutma."),
+ N(`<p>İkizkenar üçgenin geniş açısı 110°.</p><p class="big">Diğer açılardan biri kaç?</p>`,35,"180 − 110 = 70, 70 ÷ 2","Önce kalanı bul, sonra ikiye böl.",{70:"Bu iki açının toplamı. İkiye böl."}),
+ A(`<p>Merkezden çembere giden her çizgi <u>yarıçap</u>.</p><p>Eş çemberlerin yarıçapları eşit.</p>`),
+ S(`${cember}<p>İki eş çember: yarıçap <u>5 cm</u>, merkezler arası KL = <u>8 cm</u>. KLM nasıl üçgen?</p>`,"İkizkenar",[["Eşkenar","KM = LM = 5 ama KL kaç?"],["Çeşitkenar","KM ve LM ikisi de yarıçap."]],"5, 5, 8. Şekle değil sayılara bak."),
+ N(`${cember}<p>Çemberler birbirinin merkezinden geçiyor. KLM'nin çevresi 21 cm.</p><p class="big">Bir çemberin <u>çapı</u> kaç cm?</p>`,14,"Yarıçap 7, çap 14.","Üç kenar da yarıçap. Çap = 2 yarıçap.",{7:"Bu yarıçap. Soru çapı istiyor."}),
+ A(`<p>Üç kenar pakette <u>eksik rakam yerine 0</u>.</p>${boluk(7005008)}`),
+ N(`<p class="big">otuz beş milyon sekiz bin kırk yedi</p><p>Rakamlarla yaz.</p>`,35008047,"35 | 008 | 047","Her pakete 3 rakam.",{35847:"Paketlerdeki 0'lar unutuldu."}),
+ S(`<p>Ece <b>7 015 003 060</b> sayısını “yedi milyar on beş milyon <u>üç yüz bin</u> altmış” diye okudu. Doğrusu?</p>`,"… on beş milyon üç bin altmış",[["… on beş milyon otuz bin altmış","Binler paketi 003: kaç eder?"],["… yüz elli milyon üç bin altmış","Milyonlar paketi 015."]],"003 = üç."),
+ N(`<p>Milyarlar: 3 · Milyonlar: 27<br>Binler: 6 · Birler: 40</p><p>Sayıyı yaz.</p>`,3027006040,"3 027 006 040","İlk paketten sonra hepsi 3 rakam.",{327640:"27 → 027, 6 → 006, 40 → 040."}),
+ A(`<p><u>En büyük</u> sayı: büyük rakam sola.<br><u>En küçük</u>: küçük rakam sola, ama başta 0 olmaz.</p>`),
+ N(`<p>0,1,3,5,7,8,9 birer kez. Yedi basamaklı.</p><p>Milyonlar: <u>5</u>, binler: <u>307</u>.</p><p class="big">En büyük sayı?</p>`,5307981,"Kalan 9, 8, 1 büyükten küçüğe.","Hangi rakamlar kaldı? Büyükten küçüğe diz.",{5307189:"Bu en küçüğü."}),
+ N(`<p>Rakamları toplamı <u>8</u>. Okunuşunda “milyar” ve “bin” var, “milyon” yok.</p><p class="big">En küçük sayı?</p>`,1000001006,"1 000 001 006: bir milyar bin altı","Milyar 1, milyon 000, bin 001. Geriye kaç kaldı?",{1000006001:"Büyük rakam en sağda olsun: daha küçük olur."}),
+ N(`<p>3×10 000 000 000 + 9×1 000 000 + 7×1 000 000 000<br>+ 6×100 + 4×10 000 + 2×100 000 000 + 5×1</p><p class="big">Sayı kaç?</p>`,37209040605,"37 209 040 605","Karışık sırada! Önce en büyüğünü bul, boşlara 0.",{}),
+]},
+{id:"m2",ad:"MEBİ benzeri 2: problem ve alan",sim:"⭐",kart:[
+ A(`<p>Uzun problemde:</p><p>1) Ne soruyor?<br>2) Sırayla <u>işlem yaz</u><br>3) Cevabı soruyla karşılaştır</p>`),
+ N(`<p>A sınıfı her hafta 135 kg, B sınıfı 165 kg kâğıt topluyor. Her 25 kg ile 1 ağaç kurtuluyor.</p><p class="big">10 haftada kaç ağaç?</p>`,120,"300 × 10 = 3000, 3000 ÷ 25","Önce bir haftanın toplamı.",{12:"Bu bir haftalık. 10 hafta soruluyor."}),
+ N(`<p>28 koltuklu 4 minibüs. 97 öğrenci, 9 öğretmen.</p><p class="big">Kaç koltuk boş kalır?</p>`,6,"112 − 106","Toplam koltuk, sonra toplam kişi.",{15:"Öğretmenleri de say."}),
+ N(`<p>250 resim, her sayfaya 8 resim.</p><p class="big">Kaç sayfa <u>tamamen</u> dolar?</p>`,31,"Bölüm 31.","250 ÷ 8",{32:"32. sayfa tam dolmuyor."}),
+ N(`<p>250 ÷ 8 = 31, kalan var.</p><p class="big">Son sayfada kaç resim olur?</p>`,2,"250 − 248","31 sayfada kaç resim var?"),
+ N(`<p>Depoda 8000 L su. Her gün 150 L ekleniyor, 390 L harcanıyor.</p><p class="big">20 gün sonra kaç L kalır?</p>`,3200,"8000 + 3000 − 7800","Önce 20 günde eklenen ve harcanan.",{}),
+ A(`<p>Paket sorusu: kaç <u>paket</u> gerekir → adet ÷ paketteki.<br>Sonra paket × fiyat.</p>`),
+ N(`<p>48 defter alınacak.<br>A: 6'lı paket 96 TL<br>B: 8'li paket 120 TL</p><p class="big">İki mağaza arasında toplam fark kaç TL?</p>`,48,"A 768, B 720","Her mağazada kaç paket alınır?",{24:"Paket fiyatı farkı değil, toplam tutar farkı."}),
+ A(`<p>Saat çıkarırken <u>1 saat = 60 dakika</u> bozulur.</p><p>13.20 → 12 saat 80 dakika</p>`),
+ N(`<p>Yazıcı 10.50'de başladı, 13.20'de bitti. Bir parça 15 dakikada basılıyor.</p><p class="big">Kaç parça?</p>`,10,"2 saat 30 dk = 150 dk, 150 ÷ 15","Önce geçen süreyi dakikaya çevir."),
+ N(`${dik("7 cm","?")}<p>Çevre 38 cm. Diğer kenar kaç cm?</p>`,12,"38 ÷ 2 = 19, 19 − 7","Çevrenin yarısı = iki komşu kenar.",{31:"Karşılıklı kenarlar da var: önce yarıya böl.",24:"Bu iki kenarın toplamı, ikiye böl."}),
+ N(`<p>Çevresi 16 br, kenarları tam sayı.</p><p class="big">Kaç farklı dikdörtgen çizilir?</p>`,4,"1-7, 2-6, 3-5, 4-4","Yarısı 8. İkilileri yaz, kareyi unutma.",{3:"4-4 karesi de dikdörtgendir.",7:"1-7 ile 7-1 aynı."}),
+ S(`<p>Çevre 26 cm. Kısa kenar <u>en az 3, en çok 5</u> cm. Kenarlar ne olabilir?</p>`,"3-10, 4-9, 5-8",[["3-23, 4-22, 5-21","Önce çevrenin yarısını al."],["3-10, 4-9","“En çok 5” demek 5 de olur."]],"Yarısı 13."),
+ A(`<p>Dikdörtgenin alanı = <u>bir sıradaki kare × sıra sayısı</u></p>${izgara(7,4)}`),
+ N(`<svg class="ciz" viewBox="0 0 220 120">${[...Array(11)].map((_,j)=>`<rect x="${j*20}" y="0" width="18" height="18" fill="#ffd977"/>`).join("")}${[1,2,3,4,5].map(i=>`<rect x="0" y="${i*20}" width="18" height="18" fill="#ffd977"/>`).join("")}<rect x="0" y="0" width="219" height="119" fill="none" stroke="#1f2933"/></svg><p>Üstte 11, solda (köşe dahil) 6 kare. Alan kaç birim kare?</p>`,66,"11 × 6","Kareleri çizmeden: sıra × sütun.",{16:"Yalnız görünenleri saydın."}),
+]},
+{id:"s4",ad:"Senaryo 4 denemesi",sim:"🎯",kart:[
+ A(`<p>Yazılın bu düzende: <u>6 soru</u>.</p><p>2 büyük sayı · 2 problem<br>1 çember · 1 çokgen</p><p>Acele yok, işlemini yaz.</p>`),
+ N(`${cember}<p><b>1.</b> Üç eş çember birbirinin merkezinden geçiyor. Merkezlerin üçgeninin çevresi <u>24 cm</u>.</p><p>Bir çemberin çapı?</p>`,16,"24 ÷ 3 = 8 yarıçap, çap 16.","Üçgenin her kenarı bir yarıçap.",{8:"Bu yarıçap. Çap iki katı."}),
+ N(`<p><b>2.</b> Düzgün beşgenin bir iç açısı <u>108°</u>.</p><p class="big">Bir dış açısı kaç derece?</p>`,72,"180 − 108","İç + dış = düz çizgi."),
+ N(`<p><b>3.</b> 12'li kalem kutusundan 45 tane var. 28 kutu satıldı.</p><p class="big">Kaç kalem kaldı?</p>`,204,"45 − 28 = 17 kutu, 17 × 12","Önce kalan kutu sayısı.",{17:"Bu kutu sayısı. Kalem soruluyor.",336:"Bu satılan kalem."}),
+ N(`<p><b>4.</b> “altı yüz otuz dört milyon sekiz yüz bir bin iki yüz elli yedi”</p><p>Rakamlarla yaz.</p>`,634801257,"634 | 801 | 257","Üç paket."),
+ N(`<p><b>5.</b> İlk gün 58 soru çözülüyor. Her gün bir öncekinden <u>16 fazla</u>.</p><p class="big">İlk 3 günde toplam?</p>`,222,"58 + 74 + 90","Her günü ayrı yaz, sonra topla.",{90:"Bu yalnız 3. gün.",106:"Üç günü ayrı ayrı bul."}),
+ A(`<p>Kartlardan <u>en büyük</u> sayı: her basamağa o basamağın <u>büyük</u> kartını koy.</p>`),
+ N(`<p><b>6.</b> Kartlar:<br>3×100 000 veya 7×100 000<br>2×10 000 · 4×1 000 veya 9×1 000<br>5×100 · 1×10 veya 8×10 · 6×1</p><p>En büyük altı basamaklı sayı?</p>`,729586,"Her basamakta büyük kart: 7,2,9,5,8,6.","Basamak basamak büyük olanı seç.",{324516:"Bu en küçüğü."}),
 ]},
 /* ───── PROVALAR: her soruda önce mantık, sonra küçük ısınma, sonra yazılı sorusu ───── */
 {id:"p1",ad:"Yazılı provası 1",sim:"📝",kart:[

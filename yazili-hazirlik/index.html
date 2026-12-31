@@ -6,18 +6,19 @@
 body{background:#dcebf8;color:#1f2933;font:18px/1.4 ui-rounded,system-ui,sans-serif}
 main{height:100vh;height:100dvh;max-width:460px;margin:auto;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
 h1{font-size:1.9em;color:#1d4a86}p{color:#52606d}
-button,a{font:inherit;display:block;border:0;border-radius:16px;background:#fff;color:#1d4a86;border-bottom:4px solid #c3d0e2;padding:14px;text-decoration:none;cursor:pointer}
-a:active,button:active{transform:translateY(2px);border-bottom-width:2px}
-.ana{background:#2563b0;border-color:#184679;color:#fff;font-weight:600;font-size:1.15em}
-.kapali{opacity:.55}small{display:block;font-size:.75em;color:#52606d}[hidden]{display:none}
-@media (max-height:430px){main{gap:7px}button,a{padding:8px}h1{font-size:1.4em}}
+a{display:block;border-radius:16px;background:#fff;color:#1d4a86;border-bottom:4px solid #c3d0e2;padding:12px;text-decoration:none;font-weight:600;font-size:1.15em}
+a:active{transform:translateY(2px);border-bottom-width:2px}
+a small{display:block;font-weight:400;font-size:.75em;color:#52606d}
+a.ilk{background:#2563b0;border-color:#184679;color:#fff}a.ilk small{color:#dcebf8}
+.plan{font-size:.85em;background:#fff;border-radius:14px;padding:8px 12px}
+@media (max-height:430px){main{gap:6px}a{padding:5px}h1{font-size:1.3em}}
 </style></head><body><main>
-<h1>📚 Yazılı Hazırlık</h1><p id="alt">1. Dönem 2. Yazılı</p>
-<button class="ana" id="basla">▶ Yazılıya hazırlığa başla</button>
-<nav id="dersler" hidden style="display:contents"></nav>
+<h1>📚 Yazılı Hazırlık</h1><p>1. Dönem 2. Yazılı · Hangi ders?</p>
+<nav id="d" style="display:contents"></nav>
+<p class="plan">⏱ 20 dakika çalış · 🧃 5 dakika dinlen<br>Önce konu, sonra soru.</p>
 </main><script src="ses.js"></script><script>
-const d=document.querySelector("#dersler");
-document.querySelector("#basla").onclick=e=>{ses("dogru");e.target.hidden=true;alt.textContent="Hangi ders?";
- d.innerHTML=`<a class="ana" href="mat/">➗ Matematik<small style="color:#dcebf8">kaldığın yerden devam eder</small></a><button class="kapali">🕌 Din Kültürü<small>yakında</small></button><button class="kapali">🔤 İngilizce<small>yakında</small></button>`;
- d.querySelectorAll("button").forEach(b=>b.onclick=()=>{ses("yanlis");b.querySelector("small").textContent="konu sayfaları eklenince açılacak"})};
+const bugun=new Date();bugun.setHours(0,0,0,0);
+const l=[["mat","➗ Matematik",new Date(2027,0,4),"4 Ocak"],["din","🕌 Din Kültürü",new Date(2027,0,6),"6 Ocak"],["ing","🔤 İngilizce",new Date(2027,0,11),"11 Ocak"]];
+const ilk=l.find(x=>x[2]>=bugun);
+d.innerHTML=l.map(x=>{const g=Math.round((x[2]-bugun)/864e5);return `<a class="${x===ilk?"ilk":""}" href="${x[0]}/">${x[1]}<small>Sınav ${x[3]}${g>0?` · ${g} gün kaldı`:g===0?" · BUGÜN":""}</small></a>`}).join("");
 </script></body></html>
