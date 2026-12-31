@@ -331,7 +331,7 @@ function goster(){
   
   document.querySelectorAll(".konfeti").forEach(x=>x.remove());
   if(s.son)for(let i=0;i<40;i++){const k=document.createElement("i");k.className="konfeti";k.style.cssText=`left:${Math.random()*100}vw;background:${["#e5533d","#2f9e68","#f2a23a","#2f7fd0","#ffd34d"][i%5]};animation-delay:${Math.random()*1.2}s`;document.body.append(k)}
-  const ileriDugme=ad=>{c.innerHTML=`<button class="ana" data-v="devam">${ad}</button>`;c.firstChild.onclick=()=>{ses("tik");if(s.son){location.href="index.html";return}else yer++;goster()}};
+  const ileriDugme=ad=>{c.innerHTML=`<button class="ana" data-v="devam">${ad}</button>`;c.firstChild.onclick=()=>{ses("tik");if(s.son){location.href="index.html#devam";return}else yer++;goster()}};
   if(s.devam)return ileriDugme(s.devam);
   const liste=s.rakam?[1,2,3,4,5,6,7,8,9,0]:karistir(s.sec,s.dogru);
   c.innerHTML=`<div class="${s.rakam?"rakam":"sec"}" style="${liste.length===2?"grid-template-columns:1fr 1fr":""}">${liste.map(v=>`<button data-v="${v}">${typeof v==="number"?f(v):v}</button>`).join("")}</div>`;

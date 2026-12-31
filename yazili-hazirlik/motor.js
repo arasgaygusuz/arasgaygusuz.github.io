@@ -115,5 +115,18 @@ $("#kart").addEventListener("click",e=>{const b=e.target.closest("[data-say]");i
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)});
 // açılışta kaldığı yere git
 const son=SEVIYE.find(s=>s.id===K.son);
-if(location.hash==="#harita"||!son){history.replaceState(null,"",location.pathname);harita()}else if(son.oyun){location.href=son.oyun}else ac(son);
+// her girişte sor: devam mı, baştan mı
+function karsila(s){
+  document.onkeydown=null;$("#u").classList.add("haritada");
+  const biten=SEVIYE.filter(x=>K.bitti[x.id]).length,z=(K.zayif[s.id]||[]).length;
+  $("#bas").innerHTML=`<b>${DERS.ad}</b><div id="cubuk"><i style="width:${100*biten/SEVIYE.length}%"></i></div>`;
+  $("#geri").disabled=$("#ileri").disabled=true;
+  $("#kart").innerHTML=`<div class="rozet">${s.sim}</div><p class="big">Tekrar hoş geldin!</p><p>Kaldığın yer: <b>${SEVIYE.indexOf(s)+1}. ${s.ad}</b></p><p>${s.oyun?"":K.uzak[s.id]>=s.kart.length&&z?`🔁 Tekrar: ${z} soru`:`Adım ${Math.min((K.yer[s.id]||0)+1,s.kart.length)} / ${s.kart.length}`}</p><p>${biten} / ${SEVIYE.length} seviye bitti</p>`;
+  const k=$("#kontrol");k.innerHTML=`<button class="ana">▶ Kaldığım yerden devam et</button><button style="width:100%;margin-top:8px">↺ Baştan başla</button>`;
+  const r=k.lastChild;k.firstChild.onclick=()=>{ses("tik");ac(s)};
+  r.onclick=()=>{ses("tik");if(!r.dataset.emin){r.dataset.emin=1;r.textContent="Emin misin? İlerleme silinir. Bir daha dokun";return}
+    localStorage.removeItem(KEY);K={yer:{},uzak:{},bitti:{},zayif:{}};ac(SEVIYE[0])};
+}
+const nereye=location.hash;if(nereye)history.replaceState(null,"",location.pathname);
+if(nereye==="#harita"||!son)harita();else if(nereye==="#devam")ac(son);else karsila(son);
 addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
