@@ -25,7 +25,7 @@ pre{font:1.2em/1.25 ui-monospace,Menlo,monospace;text-align:left}
 .harita{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;height:100%;grid-auto-rows:1fr}
 .harita button{display:flex;align-items:center;gap:6px;text-align:left;background:#eef4fb;padding:2px 8px;font-size:.9em;line-height:1.15;min-height:0;min-width:0}
 .harita button span:first-child{font-size:1.4em}.harita small{display:block;color:#52606d;font-size:.85em}
-.harita .bitti{background:#d9f2e2}.harita .simdi{outline:3px solid #2563b0}
+.harita .bitti{background:#bfe8cf;border-bottom-color:#2f9e68}.harita .yarim{background:linear-gradient(to top,#e8a200 5px,transparent 5px),linear-gradient(to right,#ffe29a var(--p),#fff6dc var(--p));border-bottom-color:#e8a200}.harita .yeni{background:#f4f7fb}.harita .simdi{outline:3px solid #2563b0}
 .rozet{font-size:3em;animation:pat .7s both}@keyframes pat{from{transform:scale(.2)}70%{transform:scale(1.2)}}
 @media (orientation:landscape){
  body{font-size:clamp(11px,2.9vh,18px)}
@@ -50,17 +50,18 @@ const sakla=()=>localStorage.setItem(KEY,JSON.stringify(K));
 let sv=null,yer=0;
 sesDugmesi($("#ses"));
 
-function ilerleme(s){
-  if(K.bitti[s.id])return "✓ bitti";
-  if(s.oyun)return K.son===s.id?"kaldığın yer":"oyun";
-  return K.uzak[s.id]?`${K.uzak[s.id]} / ${s.kart.length}`:`${s.kart.length} adım`;
+function durum(s){
+  if(K.bitti[s.id])return ["bitti","✅ Bitti",100];
+  const yer=s.oyun?(K.bolme?K.bolme.enUzak:0):K.uzak[s.id]||0,n=s.oyun?32:s.kart.length;
+  if(yer||K.son===s.id&&s.oyun&&K.bolme)return ["yarim",`⏳ Yarım · %${Math.round(100*yer/n)}`,100*yer/n];
+  return ["yeni","Başlanmadı",0];
 }
 function harita(){
   sv=null;document.onkeydown=null;$("#u").classList.add("haritada");
   const biten=SEVIYE.filter(s=>K.bitti[s.id]).length;
-  $("#bas").innerHTML=`<b>Matematik haritası</b><div id="cubuk"><i style="width:${100*biten/SEVIYE.length}%"></i></div>`;
+  $("#bas").innerHTML=`<b>Harita · ${biten} / ${SEVIYE.length} bitti</b><div id="cubuk"><i style="width:${100*biten/SEVIYE.length}%"></i></div>`;
   $("#geri").disabled=$("#ileri").disabled=true;
-  $("#kart").innerHTML=`<div class="harita">${SEVIYE.map((s,i)=>`<button data-i="${i}" class="${K.bitti[s.id]?"bitti":""} ${K.son===s.id?"simdi":""}"><span>${s.sim}</span><span>${i+1}. ${s.ad}<small>${ilerleme(s)}</small></span></button>`).join("")}</div>`;
+  $("#kart").innerHTML=`<div class="harita">${SEVIYE.map((s,i)=>{const [d,yazi,yuzde]=durum(s);return `<button data-i="${i}" class="${d} ${K.son===s.id?"simdi":""}" style="--p:${yuzde}%"><span>${s.sim}</span><span>${i+1}. ${s.ad}<small>${K.son===s.id&&d!=="bitti"?"👉 Buradasın · ":""}${yazi}</small></span></button>`}).join("")}</div>`;
   $("#kart").querySelectorAll("button").forEach(b=>b.onclick=()=>{ses("tik");ac(SEVIYE[+b.dataset.i])});
   $("#kontrol").innerHTML=K.son?`<button class="ana">▶ Kaldığım yerden devam</button>`:`<button class="ana">▶ Başla</button>`;
   $("#kontrol button").onclick=()=>{ses("tik");ac(SEVIYE.find(s=>s.id===K.son)||SEVIYE[0])};
