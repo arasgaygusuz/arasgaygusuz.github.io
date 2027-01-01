@@ -2,6 +2,9 @@ const $=s=>document.querySelector(s),KEY=DERS.key;
 if(location.search==="?sifirla"){localStorage.removeItem(KEY);history.replaceState(null,"",location.pathname)}
 let K={yer:{},uzak:{},bitti:{}};try{K=Object.assign(K,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const sakla=()=>localStorage.setItem(KEY,JSON.stringify(K));
+// veli için: ?buraya=5 → ilk 4 seviye bitti sayılır, 5'ten devam eder (var olan kayıt silinmez)
+const buraya=+new URLSearchParams(location.search).get("buraya");
+if(buraya>=1&&buraya<=SEVIYE.length){SEVIYE.slice(0,buraya-1).forEach(x=>{K.bitti[x.id]=true;if(x.kart){K.yer[x.id]=K.uzak[x.id]=x.kart.length}});K.son=SEVIYE[buraya-1].id;sakla();history.replaceState(null,"",location.pathname)}
 let sv=null,yer=0;   // her soru bir kez sorulur
 sesDugmesi($("#ses"));
 
